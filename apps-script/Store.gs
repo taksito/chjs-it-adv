@@ -14,7 +14,7 @@ function sheet_(name) {
 function rows_(name) {
   var sh=sheet_(name), headers=DB_SCHEMA[name];
   if(sh.getLastRow()<2)return [];
-  return sh.getRange(2,1,sh.getLastRow()-1,headers.length).getValues().filter(function(row){return row[0]!=='';}).map(function(row){var obj={};headers.forEach(function(k,i){obj[k]=logicalCell_(row[i]);});return obj;});
+  return sh.getRange(2,1,sh.getLastRow()-1,headers.length).getValues().filter(function(row){return row[0]!=='';}).map(function(row){var obj={};headers.forEach(function(k,i){var v=logicalCell_(row[i]);obj[k]=v instanceof Date?v.toISOString():['bdesigner_id','difficulty','question_version','version','bytes','file_count','score','active'].indexOf(k)>=0?v:String(v==null?'':v);});return obj;});
 }
 function append_(name,obj) { var sh=sheet_(name);sh.getRange(sh.getLastRow()+1,1,1,DB_SCHEMA[name].length).setValues([DB_SCHEMA[name].map(function(k){return literalCell_(obj[k]==null?'':obj[k]);})]); }
 function replace_(name,key,value,obj) {
