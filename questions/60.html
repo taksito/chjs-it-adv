@@ -1,0 +1,27 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>猜數字小幫手</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：60 ｜ 分類：114年金門縣國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=60'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>猜數字小幫手</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>小金正在設計一個「猜數字小幫手」，這個小幫手要幫忙電腦快速猜中一個正確的數字。已知正確答案是一個<strong> 1 到 100 之間的整數</strong>，小幫手會依照固定規則來猜數字，直到猜中正確答案為止。<br />
+　　除了算出總猜測次數外，還必須輸出<strong> 每一次猜的數字</strong>，用來檢查你的流程是否正確。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>猜數字規則（固定流程）</strong><br />
+1.	一開始可能範圍為 <strong>1 到 100</strong>（含）。<br />
+2.	每次猜測都猜「目前範圍的中間整數」：<br />
+?	mid = (L + R) ÷ 2（整數除法，<strong>無條件捨去小數</strong>）<br />
+3.	比較 mid 與答案 X：<br />
+?	若 mid < X：更新範圍為 L = mid + 1（往右半邊）<br />
+?	若 mid > X：更新範圍為 R = mid - 1（往左半邊）<br />
+?	若 mid = X：停止<br />
+4.	每猜一次，猜測次數加 1。<br />
+<strong>任務說明</strong><br />
+請你撰寫一個程式，完成以下任務：<br />
+?	依照規定的猜數字流程進行模擬<br />
+?	計算從開始到猜中正確答案為止<br />
+?	<strong>總共猜了幾次</strong><br />
+<strong>輸入說明</strong><br />
+?	輸入一個整數 X （1 &le; X &le; 100），代表正確答案<br />
+<strong>輸出說明</strong><br />
+?	第一行：依序輸出每一次猜的數字（用一個空格分隔）<br />
+?	第二行：輸出總共猜了幾次（整數）</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>75</td><td>50 75 2</td><td>第 1 次猜：50（太小）<br />
+第 2 次猜：75（猜中）</td></tr><tr><td>10</td><td>50 25 12 6 9 10 6</td><td>第 1 次猜：50（太大）<br />
+第 2 次猜：25（太大）<br />
+第 3 次猜：12（太大）<br />
+第 4 次猜：6（太小）<br />
+第 5 次猜：9（太小）<br />
+第 6 次猜：10（猜中）</td></tr></table></html>
+

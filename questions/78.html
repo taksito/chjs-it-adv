@@ -1,0 +1,33 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>快遞物流中心分類系統</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：78 ｜ 分類：114年新竹市國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=78'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>快遞物流中心分類系統 </center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>小華在物流中心打工，負責將包裹依照配送規則進行分類上車。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>物流中心有一套智慧配送系統，會根據包裹的「重量」來決定配送順序：<br />
+● 奇數重量的包裹屬於「標準配送」<br />
+● 偶數重量的包裹屬於「重物配送」<br />
+為了提高配送效率，物流中心制定了以下裝車規則：<br />
+● 標準配送的包裹要先裝車（優先配送到各社區）<br />
+● 重物配送的包裹要後裝車（集中配送到工業區）<br />
+● 標準配送中，重量輕的先裝（方便堆疊在上層）<br />
+● 重物配送中，重量重的先裝（需要放在車廂底部，確保穩定）<br />
+請你幫小華設計一個程式，自動計算包裹的裝車順序！<br />
+@提示： 你可以使用任何排序方法，只要最終順序符合規則即可！<br />
+輸入格式：<br />
+第一行：一個整數 N<br />
+● N：包裹數量 (1 &le; N &le; 50)<br />
+第二行：N 個整數（以空格分隔）<br />
+● 每個數字代表包裹的重量，單位：公斤 (0 &le; 重量 &le; 100)<br />
+輸出格式：<br />
+● 一行：按照裝車順序排列的包裹重量，以空格分隔<br />
+限制條件：<br />
+● 1 &le; N &le; 50<br />
+● 0 &le; 每個重量 &le; 100</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>6<br>5 12 3 8 7 10<br></td><td>3 5 7 12 10 8 </td><td>包裹重量：5, 12, 3, 8, 7, 10<br />
+標準配送（奇數）：5, 3, 7<br />
+→由輕到重排序：3, 5, 7<br />
+重物配送（偶數）：12, 8, 10<br />
+→ 由重到輕排序：12, 10, 8<br />
+最終裝車順序：3 5 7 12 10 8</td></tr><tr><td>8<br>15 20 11 6 9 14 2 13</td><td>9 11 13 15 20 14 6 2</td><td>包裹重量：15, 20, 11, 6, 9, 14,<br />
+2, 13<br />
+標準配送（奇數）：15, 11, 9, 13<br />
+→ 由輕到重排序：9, 11, 13, 15<br />
+重物配送（偶數）：20, 6, 14, 2<br />
+→ 由重到輕排序：20, 14, 6, 2<br />
+最終裝車順序：9 11 13 15 20 14 6 2<br />
+</td></tr></table></html>
+

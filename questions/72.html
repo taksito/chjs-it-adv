@@ -1,0 +1,16 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>我是神箭手</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：72 ｜ 分類：114年新竹市國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=72'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>我是神箭手</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>真正的神箭手必須讀懂風，才能百發百中。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>輸入風速與離箭靶的距離，計算弓箭手應瞄準的位置。箭靶靶心位於直角座標 (0,0) 公分。<br />
+箭會受到地心引力影響：<br />
+每離箭靶 8 公尺，箭就會比原本瞄準點往下掉落 1 公分（未滿 8 公尺不計）。<br />
+箭會受到風力影響：<br />
+風速以正負數表示，其中正數代表往右吹、負數代表往左吹。<br />
+每離箭靶 10 公尺，箭會受到一次風力偏移，其偏移量即為「風速的數字」（往風吹的方向偏移，未滿 10 公尺不計）。<br />
+例如：風速為 3 → 每 10 公尺箭向右偏 3 公分；<br />
+風速為 -2 → 每 10 公尺箭向左偏 2 公分。<br />
+請撰寫程式，根據風速與距離計算出弓箭手應瞄準的座標位置 (x,y)，以公分為單位，使箭最終能擊中靶心 (0,0)。<br />
+輸入說明：<br />
+輸入為 2 行:<br />
+● 第 1 行為風速（正代表往右吹，負代表往左吹）。<br />
+● 第 2 行為距離（單位：公尺）。<br />
+輸出說明：<br />
+輸出兩個整數 x y，分別代表瞄準點的水平與垂直座標（單位：公分）。 </td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>3<br>24</td><td>-6 3</td><td>風速 3（往右吹），距離 24 公尺：每 10 公尺右偏3 公分，共 2 次 → 瞄左 6；每 8 公尺掉 1 公分，共 3 次 → 瞄上 3。瞄準點 (-6, 3)。</td></tr><tr><td>5<br>40</td><td>-20 5</td><td>風速 5（往右吹），距離 40 公尺：每 10 公尺右偏5 公分，共 4 次 → 瞄左 20；每 8 公尺掉 1 公分，共 5 次 → 瞄上 5。瞄準點 (-20, 5)。</td></tr></table></html>
+

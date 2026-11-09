@@ -1,0 +1,16 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>雲端資料備份硬碟統計</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：49 ｜ 分類：114年新竹縣國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=49'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>雲端資料備份硬碟統計</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>雲端資料備份公司需要定期將大量檔案備份至雲端伺服器。公司目前租用了多個不同容<br />
+量的雲端硬碟空間,每個硬碟的剩餘容量不盡相同。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>備份系統會將檔案依序填入硬碟:當第一個硬碟滿了以後,系統就使用第二個硬碟,依此類推。我們將此題簡化為累積總量概念,即將資料流總量倒入容量容器,直到資料備份完畢。<br />
+請網管人員計算,在本次備份作業中,總共使用了幾個雲端硬碟來儲存資料。總共需要有三個輸入,分別是:<br />
+(1)輸入一個數字,代表「待備份」的檔案總共多少MB。<br />
+(2)輸入一個「整數」,代表共有幾個雲端硬碟。<br />
+(3)輸入一個以上的數字,數字之間用空白隔開,每個數字依序代表一個雲端硬碟可容納的檔案總容量(MB),共有幾個數字應由第(2)點輸入的整數決定。<br />
+輸出一個「整」數,來代表總共依序動用了幾個雲端硬碟,如果使用者輸入的待備份檔案總容量,超過所有雲端硬碟加起來的總容量,則告知使用者「待備份檔案總容量超過雲端硬碟總空間,無法完整備份,請重新輸入。」</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>50<br>2<br>100 50</td><td>1</td><td>1.本次備份檔案總大小為 50MB。<br />
+2.共有 2 個雲端硬碟,容量依序為:100、50 MB。<br />
+3.第一個硬碟: 容量 100MB 已足夠存入這 50MB 的資料。<br />
+4.備份完成,不需動用後續硬碟。總共使用了 1 個硬碟。</td></tr><tr><td>800<br>3<br>500 200 300</td><td>3</td><td>1.本次備份檔案總大小為 800MB。<br />
+2.共有 3 個雲端硬碟,容量依序為:500、200、300 MB。<br />
+3.第一個硬碟: 存入 500MB,剩餘資料 800 - 500 = 300MB。<br />
+4.第二個硬碟: 存入 200MB,剩餘資料 300 - 200 = 100MB。<br />
+5.第三個硬碟: 存入最後 100MB。<br />
+6.雖然第三個硬碟沒裝滿,但總共動用了 3 個硬碟。</td></tr></table></html>
+

@@ -1,0 +1,13 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>台灣星鏈 (T-Starlink) 衛星佈署計畫</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：65 ｜ 分類：114年金門縣國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=65'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>台灣星鏈 (T-Starlink) 衛星佈署計畫</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>台灣正致力於研發自主低軌衛星通訊系統「T-Starlink」，以確保在特殊情況下通訊不中斷。TASA 國家太空中心預計在特定的軌道高度上，沿著預定路徑佈署通訊衛星。根據衛星的訊號覆蓋半徑與任務需求，不同路徑段有不同的佈署模式。請寫一個程式，根據路徑總長度、衛星間的固定間隔，以及指定的「佈署模式」，計算該路段總共需要佈署多少顆衛星。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>衛星佈署分為兩種模式：<br />
+<strong>•	模式 1 (全線佈署)：</strong>從起點開始放，每隔一段距離放一顆，且路徑的「終點」也必須放一顆。<br />
+<strong>•	模式 2 (銜接佈署)：</strong>從起點開始放，每隔一段距離放一顆，但路徑的「終點」不放衛星（留給下一個路段使用）。<br />
+<strong>【輸入說明】</strong><br />
+1.	第一行輸入一個整數 L，代表路段長度（公里）。<br />
+2.	第二行輸入一個整數 D，代表衛星間的固定間隔（公里）。<br />
+3.	第三行輸入一個整數 M，代表模式（1 或 2）。<br />
+(備註：為了簡化計算，本題保證 L 必定能被 D 整除)<br />
+<strong>【輸出說明】</strong><br />
+•	輸出一個整數，代表所需的衛星總數。<br />
+</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>1000<br>200<br>1<br></td><td>6</td><td>長度 1000公里，每 200 公里放一顆。間隔有 5 個，因為模式 1 終點也要放，所以是 5 + 1 = 6。<br />
+</td></tr><tr><td>1000<br>250<br>2</td><td>4</td><td>長度 1000公里，每 250 公里放一顆。間隔有 4 個，因為模式 2 終點不放，所以總共就是 4 顆。</td></tr></table></html>
+

@@ -1,0 +1,15 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>機器人戰鬥力比對</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：83 ｜ 分類：114年花蓮縣國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=83'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>機器人戰鬥力比對</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>一年一度的機器人武鬥大會開始了！場上有 N 隻機器人參賽，每隻機器人都有一個「戰鬥力數值」。 大會規定採取「積分循環賽」制： 每一隻機器人都要跟場上「所有其他機器人」進行一對一的較量。 如果你的戰鬥力比對手高，你就可以獲得 1 分積分；如果比對手低或平手，則得 0 分。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>1.	第一行輸入一個數字 N，代表機器人的數量。<br />
+2.	第二行依序輸入 N 個整數，代表每一隻機器人的戰鬥力（存放在清單中）。<br />
+<strong> 計算規則：</strong><br />
+•	對於清單中的每一個機器人，都要去跟清單中其他所有的機器人比對數值。<br />
+•	若 (自己數值) > (對手數值)，則 積分 + 1。<br />
+•	若 (自己數值) <= (對手數值)，則 積分不變。<br />
+<strong> 輸出說明：</strong><br />
+•	請依照機器人的輸入順序，依序輸出這 N隻機器人的總積分。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>3<br>10 50 30</td><td>0 2 1</td><td>第1隻 (10)：比輸50，比輸30 -> 0分<br><br />
+第2隻 (50)：贏過10，贏過30 -> 2分<br><br />
+第3隻 (30)：贏過10，比輸50 -> 1分<br />
+</td></tr><tr><td>3<br>10 20 30</td><td>0 1 2</td><td>第1隻 (10)：比輸20，比輸30 -> 0分<br />
+第2隻 (20)：贏過10，比輸30 -> 1分<br />
+第3隻 (30)：贏過10，贏過200 -> 2分<br />
+</td></tr></table></html>
+

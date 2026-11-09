@@ -1,0 +1,26 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>風獅爺排排隊</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：61 ｜ 分類：114年金門縣國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=61'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>風獅爺排排隊</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>金門各村落的風獅爺要準備祭典大合照，村長要求將<strong> 4 尊風獅爺</strong> 依照身高「由矮到高」排好。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>工讀生小金負責進行搬動，規則如下：<br />
+•	<strong>比較規則</strong>：從小金的角度看，每次比較相鄰的兩尊風獅爺。<br />
+•	<strong>交換規則</strong>：如果「左邊」的風獅爺比「右邊」的高，兩尊就必須<strong>交換位置</strong>。<br />
+•	<strong>紀錄規則</strong>：每當風獅爺<strong>成功交換一次位置</strong>，小金就要在筆記本上畫一個「正」字（紀錄總交換次數）。<br />
+請寫一個程式，幫小金算出排好隊後的風獅爺身高，以及他搬動的完整過程。<br />
+<strong>任務說明</strong><br />
+1.	<strong>輸入數量 N</strong>：讀取總共有幾尊風獅爺。<br />
+2.	<strong>追蹤每一輪</strong>：程式必須輸出「每一輪」完整比較後（即該輪最大的數值「浮」到正確位置後）的序列狀態。<br />
+3.	<strong>計算交換次數</strong>：統計整個排序過程中，總共執行了幾次「交換」動作。<br />
+<strong>輸入說明</strong><br />
+?	第一行：一個整數 N (2&le;N&le;10)，代表風獅爺的數量。<br />
+?	第二行：N 個整數，代表各尊風獅爺的身高，中間以空格隔開。<br />
+<strong>輸出說明</strong><br />
+?	前 N-1 行：依序輸出每一輪（Pass）排序結束後的風獅爺身高序列。<br />
+?	最後一行：輸出一個整數，代表總共進行的「交換次數」。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>4<br>150 120 180 110<br></td><td>120 150 110 180<br> 120 110 150 180<br> 110 120 150 180<br> 4</td><td>過程分析：<br />
+1. 第一輪：150換120, 180換110。結束後 180 就位。(交換2次)<br />
+2. 第二輪：150換110。結束後 150 就位。(交換1次)<br />
+3. 第三輪：120換110。結束後 120 就位。(交換1次)<br />
+總交換次數：2+1+1=4<br />
+</td></tr><tr><td>5<br>160 140 170 130 150<br></td><td>140 160 130 150 170<br> 140 130 150 160 170<br> 130 140 150 160 170<br> 130 140 150 160 170<br> 6</td><td>1.	第一輪：交換3次<br />
+2.	第二輪：交換2次<br />
+3.	第三輪：交換1次<br />
+4.	第四輪：不換<br />
+總交換次數：6<br />
+</td></tr></table></html>
+

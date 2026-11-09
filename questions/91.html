@@ -1,0 +1,50 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>基地台訊號覆蓋(國中)</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：91 ｜ 分類：114年屏東中小學 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=91'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>基地台訊號覆蓋(國中)</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>在一個 N x N 的城鎮地圖中，佈置了若干個基地台。每個基地台都有其初始的訊號強度，而訊號會隨著距離增加而逐漸減弱。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;><strong>訊號傳播規則：</strong><br />
+1.距離計算： 兩格之間的距離採「曼哈頓距離」。 距離 = 行數差距 + 列數差距。<br />
+2.強度減弱： 距離基地台每增加 1 格，訊號強度就會減掉 1。 例如：基地台初始強度為 5，距離它 1 格的地方強度為 4，距離 2 格的地方強度為 3，依此類推，強度最低為 0。<br />
+3.訊號重疊： 如果某個格子同時接收到多個基地台的訊號，該格子的強度以最高的那一個 為準。<br />
+訊號等級分類： 請根據每一格最終得到的最高訊號強度，統計以下四種等級的格子總數：<br />
+•訊號好： 強度為 4 以上（含 4）。<br />
+•訊號普通： 強度為 2 至 3。<br />
+•訊號弱 強度為 1。<br />
+•無訊號： 強度為 0。<br />
+<strong>輸入格式</strong><br />
+1.第 1 個輸入為整數 N，代表地圖大小為 N x N。<br />
+2.接下來有 N x N 個數字（0 或正整數）：<br />
+o0 代表該格沒有基地台。<br />
+o正整數代表該格設有基地台，且數字為其<strong>初始強度</strong>。<br />
+o讀取順序由左至右、由上至下。<br />
+<h3>輸出格式</h3><br />
+請依序輸出四個整數，中間以空格隔開，分別代表： 訊號好 訊號普通 訊號弱 無訊號 的格子總數。<br />
+<center><strong>範例一</strong><br />
+<table border=1><tr><td width=30%>使用者輸入</td><td width=70%><br />
+3<br />
+0 0 0 0 3 0 0 0 0<br />
+</td><br />
+</tr><tr><td><br />
+範例輸出<br />
+</td><td>0 5 4 0</td></tr><tr><td><br />
+範例說明</td><td><br />
+範例解析： 地圖中央有一台強度 3 的基地台。<br />
+•	強度 3 的格子：1 個（中心點，距離 0）。<br />
+•	強度 2 的格子：4 個（上下左右，距離 1）。<br />
+•	強度 1 的格子：4 個（四個角落，距離 2）。<br />
+•	強度 0 的格子：0 個。 故輸出為：0 5 4 0 (訊號好共 0 個，普通 1+4=5 個，弱 4 個，無 0 個)。<br />
+<br />
+</td></tr><br />
+</table><br />
+<br><br />
+<center><strong>範例二</strong><br />
+<table  border=1><br />
+<tr><td  width=30%><br />
+使用者輸入<br />
+</td><td width=70%><br />
+4<br />
+5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4<br />
+</td></tr><tr><td>範例輸出</td><td>4 12 0 0</td></tr><tr><td>範例說明</td><td><br />
+計算結果(每格訊號強度)<br />
+5 4 3 2<br />
+4 3 2 2 (第 4 格有兩個訊號，取高的2)<br />
+3 2 2 3 (第 3 格有兩個訊號，取高的2)<br />
+2 2 3 4 (第 2 格有兩個訊號，取高的2)<br />
+</td</tr></table></td></tr></tr></table></html>
+

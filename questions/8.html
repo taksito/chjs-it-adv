@@ -1,0 +1,25 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>傳球遊戲</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：8 ｜ 分類：練習題 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=8'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>傳球遊戲</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>學校運動會舉辦了一個趣味傳球比賽，所有參賽同學圍成一個圓圈，互相傳球。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>每個同學有一個編號（從 1 到 N）。 遊戲規則如下： 比賽開始時，球在 1 號同學手上。 傳球方式：每次傳球都固定「隔 K 個人」，把球傳給下一位同學。 例如：K=1 代表傳給下一個人，K=2 代表跳過 1 人後傳給下一個人。 傳球會一直持續，直到球再次回到 1 號同學手上，比賽才結束。 請你模擬這個傳球遊戲，輸出整個過程中，球依序落在誰的手上（包含最初的 1 號）。 輸入格式：2行，每行1個整數： N：同學人數（2 ? N ? 1000） K：每次傳球要隔的人數（1 ? K ? 1000） 輸出格式：1行，輸出一串整數，用空格間隔開。 輸出結果代表傳球過程中球依序落在誰的手上。 第一個數字必定是 1（表示起始位置），最後一個數字也會是 1（回到起點）。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>5<br>2</td><td>1 3 5 2 4 1</td><td>範例說明<br />
+共有 5 個人，起始在 1。<br />
+每隔 2 人 → 傳到第 3 人。<br />
+傳球過程：1 → 3 → 5 → 2 → 4 → 1<br />
+輸出包含起點 → 1 3 5 2 4 1。<br />
+</td></tr><tr><td>4<br>1</td><td>1 2 3 4 1</td><td>範例說明<br />
+共有 4 個人，起始在 1。<br />
+每隔 1 人 → 傳到下一個人。<br />
+傳球過程：1 → 2 → 3 → 4 → 1<br />
+輸出 → 1 2 3 4 1。<br />
+</td></tr><tr><td>6<br>3</td><td>1 4 1</td><td>範例說明<br />
+共有 6 個人，起始在 1。<br />
+每隔 3 人 → 傳到第 4 人。<br />
+傳球過程：1 → 4 → 1（回到起點結束）<br />
+輸出 → 1 4 1。<br />
+</td></tr><tr><td>12<br>9</td><td>1 10 7 4 1</td><td>範例說明<br />
+共有 12 個人，起始在 1。<br />
+每隔 9 人：<br />
+1 → 10<br />
+10 → 7<br />
+7 → 4<br />
+4 → 1（回到起點結束）<br />
+輸出 → 1 10 7 4 1。<br />
+</td></tr></table></html>
+

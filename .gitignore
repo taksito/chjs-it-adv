@@ -1,0 +1,27 @@
+# 原題已整理至questions；以下保留在本機供追溯。
+/raw/
+/indexes/
+/index115.html
+/index114.html
+/filter114.html
+/all114.html
+/sample.html
+
+# 可從題目與總表重建的閱讀壓縮包。
+/*.zip
+
+# 本機暫存與日誌。
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# 私人部署設定與認證，不放在公開儲存庫。
+deployment.local.json
+.clasp.json
+.clasprc.json
+.env
+.env.*
+node_modules/
+outputs/
+*.xlsx

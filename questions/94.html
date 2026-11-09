@@ -1,0 +1,19 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>闖關遊戲</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：94 ｜ 分類：114年度全國賽個人賽國中組題目 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=94'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>闖關遊戲</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>園遊會中有個闖關遊戲:有12個小房間依編號順時鐘圍成一圈。<br />
+<img src=../assets/94-1.jpg></td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>闖關時須依給定的條件正確進出不同的房間,若進入錯誤房間即闖關失敗。房間內有個螢幕顯示一個介於-3和+3的數字。闖關遊戲有三組起始設定:A, B, C,每一組的房間螢幕數字起始設定如下：<br />
+<img src=../assets/94-2.jpg><br />
+闖關遊戲進行方式如下：<br />
+1.電腦先隨機選擇一組起始設定,並給定第一個進入的房間。<br />
+2.若該房間螢幕數字是正值(+i),就要前往順時針方向的第 i 個房間;若該房間螢幕數字是負值(-i),就要前往逆時針方向的第 i 個房間; <br />
+3.若進入的房間螢幕數字是0,或已累計進入正確房間共11次,則闖關成功,遊戲結束。<br />
+4.每次離開一個房間後,該房間螢幕上的數字就會正負交換,也就是+i變-i,或-i變+i。<br />
+請寫一個程式,依序輸出所應正確進入的房間編號直到闖關成功。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>A 2</td><td>2 4 3 6 3 12 11 9 12 1 2</td><td>輸入<br />
+起始設定為 A組,且第一個進入的房間為 2 號房間 <br />
+輸出<br />
+2號房間內的數字為+2,因此要前往4號房間 且2號房間內的數字轉變為-2; 4號房間內的數字為-1 因此要前往3號房間,且4號房間內的數字轉變為+1; 依此類推,依序要進入的房間編號為2, 4, 3, 6, 3, 12, 11, 9, 12, 1, 2等11個房間。已累計進入正確房間共 11 次,闖關成功</td></tr><tr><td>B 12</td><td>12 9 6 3 12 3 6 9 12 9 6</td><td>輸入<br />
+起始設定為B 組,且第一個進入的房間為 12 號房間 <br />
+輸出<br />
+依據上述規則,會依序進入編號為12, 9, 6, 3, 12, 3, 6, 9, 12, 9, 6等11個房間。已累計進入正確房間共 11次,闖關成功</td></tr><tr><td>C 5</td><td>5 6 4</td><td>輸入<br />
+起始設定為c組,且第一個進入的房間為 5 號房間 <br />
+輸出<br />
+依據上述規則,會依序進入編號為5, 6, 4三個房間,在進入編號4的房間時就會看到數字0.闖關成功。因此應輸出 5 6 4</td></tr></table></html>
+

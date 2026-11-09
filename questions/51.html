@@ -1,0 +1,24 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>射箭比賽成績計算</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：51 ｜ 分類：114年新竹縣國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=51'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>射箭比賽成績計算</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>奇比射箭場將舉辦射箭比賽,為了節省人力成本,全面採用電腦自動計分。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>每位選手依不同階段比賽,射 5~10 箭不等,箭靶分數 0~10 分。 選手的總成績需依照以下規則計算:<br />
+1. 首箭直接採原始分數。<br />
+2. 若本次射中分數「低於」前一次,該次成績採原始分數。<br />
+3. 若本次射中分數與前一次「相同」(但非連續滿分),該次成績為原始分數的 2 倍。<br />
+4. 若本次射中分數「高於」前次,或連續兩次皆為滿分(10 分),該次成績為原始分數的 3 倍。<br />
+請撰寫程式,依序輸入 N 箭的原始得分(介於 0~10),依規則計算並輸出選手的總成績。<br />
+輸入格式:<br />
+第一行輸入數字 N(5 &le; N &le; 10)<br />
+第二行輸入 N 筆整數(0~10)資料,代表選手每箭原始得分,資料間以空白間隔。<br />
+輸出格式:<br />
+輸出一個整數,代表選手的總得分。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>5<br>7 7 9 10 10</td><td>108</td><td>第 1 箭:7 分(首箭直接採原始分數)→7<br />
+第 2 箭:與前次相同→2 倍計算→7×2=14<br />
+第 3 箭:9 分高於前次→3 倍計算→9×3=27<br />
+第 4 箭:10 分高於前次→3 倍計算→10×3=30<br />
+第 5 箭:10 分且連續滿分→3 倍計算→10×3=30<br />
+總得分 = 7 + 14 + 27 + 30 + 30 = 108 分</td></tr><tr><td>7<br>5 3 3 4 10 0 3</td><td>65</td><td>第 1 箭:5 分(首箭)→5<br />
+第 2 箭:3 分低於前次→採原始分數→3<br />
+第 3 箭:3 分與前次相同→2 倍→3×2=6<br />
+第 4 箭:4 分高於前次→3 倍→4×3=12<br />
+第 5 箭:10 分高於前次→3 倍→10×3=30<br />
+第 6 箭:0 分低於前次→採原始分數→0<br />
+第 7 箭:3 分高於前次→3 倍→3×3=9<br />
+總得分 = 5+3+6+12+30+0+9 = 65 分</td></tr></table></html>
+

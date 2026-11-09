@@ -1,0 +1,24 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>糖尿病血糖趨勢與預警分析</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：36 ｜ 分類：114A校校內評選 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=36'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>糖尿病血糖趨勢與預警分析</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>糖尿病患者需嚴密監控血糖波動。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>血糖狀態依數值分為三個區間：低血糖區（< 70）、正常區（70–180）高血糖區（> 180）。請設計程式統計異常事件次數並計算最大連續波動。 <br />
+1. 異常事件判定規則（強調進入新區間）：     <br />
+* 低血糖事件：血糖值從「非低血糖區」進入「低血糖區」時計為 1 次。    <br />
+*高血糖事件：血糖值從「非高血糖區」進入「高血糖區」時計為 1 次。     <br />
+* 連續狀態處理： 若血糖持續停留在同一個異常區間（例如連續兩次測量都是高血糖），則不重複計次。     <br />
+* 區間切換： 若血糖由高血糖區直接跳至低血糖區，因進入了「新的異常區間（低血糖）」，故低血糖事件需計入一次（同理，反向跳躍則計入高血糖一次）。 <br />
+2. 趨勢波動計算：     <br />
+* 找出過程中「連續提升」或「連續下降」造成的最大差值（絕對值）。     <br />
+* 若方向改變（如從增加轉為減少），該段趨勢即結束，重新開始累計。 <br />
+輸入說明 <br />
+1. 第 1 個輸入為整數 N，代表觀察次數。 <br />
+2. 第 2 個輸入為整數 S，代表血糖起始值。 <br />
+3. 接下來 N 個輸入：依序代表每次的血糖變化量。 <br />
+輸出說明 <br />
+輸出三個整數： 低血糖次數、高血糖次數、連續趨勢最大差值。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>3<br>100<br>110 -160 220</td><td>1 2 220</td><td>起始 100。<br />
+變 +110 → 210 (進入高血糖區，高計 1)。<br />
+變 -160 → 50 (進入低血糖區，低計 1)。<br />
+變 +220 → 270 (進入高血糖區，高計第 2 次)。<br />
+趨勢分析：分別為 +110、-160、+220。單次最大變動為 220。<br />
+</td></tr><tr><td>6<br>100<br>40 50 -20 -30 -80 -10</td><td>1 1 140</td><td>100 +40+50 =190 (進入高區，高計 1)。連續上升趨勢：90。<br />
+190 −20−30−80−10  50 (進入低區，低計 1)。連續下降趨勢：140 (20+30+80+10)。<br />
+趨勢分析：最大差值為 140。<br />
+</td></tr></table></html>
+

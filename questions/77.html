@@ -1,0 +1,18 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>智慧氣候監測系統 —— 氣溫變動分析</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：77 ｜ 分類：114年新竹市國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=77'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>智慧氣候監測系統 —— 氣溫變動分析 </center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>在智慧城市的環境監測系統中，感測器每小時會回傳大量的氣溫數據。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>為了評估<br />
+該地區當日的氣候穩定性，系統不分析每一分鐘的細微變化，而是將複雜的氣象資料抽象化為一個簡單指標：氣溫全距。<br />
+所謂抽象化，是指在處理問題時忽略不必要的細節（如測量時間、風速或溼度），僅保留與問題核心相關的資訊，也就是數據中的最大值與最小值。<br />
+請你設計一個程式，找出當日的最高溫與最低溫，並計算兩者的差值（全距），作為氣候穩定性的參考指標。<br />
+輸入格式：<br />
+第一行：一個整數 N<br />
+● N 代表感測器蒐集到的氣溫資料筆數<br />
+第二行：N 個整數，以空白分隔<br />
+● 代表各感測點的氣溫紀錄<br />
+輸出格式:<br />
+一行：輸出一個整數<br />
+● 代表該組氣溫的全距（最大值 - 最小值）<br />
+限制條件<br />
+● 1 &le; N &le; 1000<br />
+● 每個氣溫值為整數，可為正數、0 或負數 </td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>5<br>10 50 30 20 40</td><td>40</td><td>最高溫 50，最低溫 10<br />
+全距 = 40</td></tr><tr><td>6<br>5 8 12 3 9 3</td><td>9</td><td>含重複數值，最高 12，最低 3<br />
+全距 9</td></tr></table></html>
+

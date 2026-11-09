@@ -1,0 +1,31 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>省電大作戰</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：80 ｜ 分類：114年新竹市國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=80'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>省電大作戰</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>小明的房間有一台變頻冷氣，為了節省電費，他仔細研究了冷氣的耗電規則，發現了以下三個秘密：<br />
+1.運轉費：只要冷氣是開著的（運轉中），每個小時都要消耗 1 度電。<br />
+2.啟動費：每次把冷氣「從關機變成開機」的瞬間，需要額外消耗 5 度電的啟動能源（這包含了開機和之後關機所需要的電）。<br />
+注意：如果冷氣本來就是開著的，保持開機進入下一個小時，就不需要再付這 5 度電。<br />
+3.關機省電：如果把冷氣關掉，就不會耗電（0 度）。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>小明列出了他一天 N 個小時的行程表（以 0 和 1 表示）：<br />
+1：代表小明在房間，冷氣必須是開著的。<br />
+0：代表小明不在房間，他可以選擇把冷氣關掉（省電），也可以選擇讓冷氣維持開著（雖然沒人在吹，但可以省下下次開機的 5 度啟動費）。<br />
+請你幫小明寫一個程式，計算在滿足所有在房間的時段都有冷氣吹的情況下，一整天最少總共要消耗多少度電？<br />
+<br />
+輸入格式:<br />
+第一行:輸入一個整數 N<br />
+● N 代表總時數。<br />
+第二行:輸入 N 個整數（0 或 1，數字之間以空白隔開）<br />
+● 代表每個小時是否在房間。<br />
+<br />
+輸出格式:<br />
+輸出一行，包含一個整數<br />
+● 代表最少的總耗電度數。 </td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>5<br>1 1 1 1 1 </td><td>10</td><td>一直都在房間。<br />
+第 1 小時開機（啟動費 5 + 運轉費 1 = 6 度）。<br />
+第 2~5 小時保持開機（運轉費 1 × 4 = 4 度）。<br />
+總共：6 + 4 = 10 度。</td></tr><tr><td>8<br>1 0 0 1 0 1 0 0</td><td>11</td><td>說明：小明在房間的時段為第 1、4、6 小時。<br />
+最佳策略:<br />
+第 1 小時：開機（啟動費 5 + 運轉費 1 = 6 度）<br />
+第 2-3 小時：保持開機（因空檔僅 2 小時，耗電 2度 < 重開機 5 度，故不關機）<br />
+第 4 小時：維持開機（1 度）<br />
+第 5 小時：維持開機（因空檔僅 1 小時，耗電 1 度< 重開機 5 度，故選擇不關機）<br />
+第 6 小時：維持開機（免啟動費，運轉費 1 度） <br />
+第 7-8 小時：關機（後面無行程，直接關機 0 度）<br />
+經過成本效益分析，最佳方案為：<br />
+總計：6 + 2 + 1 + 1 + 1 + 0 = 11 度</td></tr></table></html>
+

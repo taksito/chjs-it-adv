@@ -1,0 +1,24 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>機器人行走軌跡</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：54 ｜ 分類：114年新竹縣國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=54'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>機器人行走軌跡</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>在未來城市中,你是一名機器人巡邏隊的新人隊長,負責操控一台能在網格城市中移動的巡邏機器人。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>城市為了安全,設定了機器人的 X,Y 座標在行走邊界(0,0)到(10,10)之間,超過範圍就會被系統擋下。今天,城市中央的導航系統故障,你必須自行輸入指令,讓機器人按照 U、D、L、R 行走巡邏,找到指定位置並回報座標。你的任務是:根據指令讓機器人精準巡邏,避免走出邊界!<br />
+【移動規則】<br />
+U5:向上移動 5 步,Y+5 D3:向下移動 3 步,Y-3<br />
+L2:向左移動 2 步,X-2 R4:向右移動 4 步,X+4<br />
+【邊界限制】<br />
+0 &le; x &le; 10,0 &le; y &le; 10。<br />
+若某一步會超出邊界,則該步「不移動」。<br />
+請依照輸入的指令字串,計算:<br />
+機器人最終位置座標(x, y)<br />
+輸入格式:<br />
+二行:第一行輸入指令數量,第二行輸入由 U、D、L、R 及數字(1~9)組成的指令字串,指令之間以空白間隔。<br />
+輸出格式:依題意輸出最終位置。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>5<br>U2 D3 D4 L5 R3</td><td>(3,0)</td><td>起點(0,0)<br />
+U2 → Y+2,停在(0,2)<br />
+D3 → Y-3,超界停在(0,0)<br />
+D4 → Y-4,超界停在(0,0)<br />
+L5 → X-5,超界停在(0,0)<br />
+R3 → X+3,停在(3,0)<br />
+最終位置 (3,0)</td></tr><tr><td>4<br>R3 L2 U3 D1</td><td>(1,2)</td><td>起點 (0,0)<br />
+R3 → X+3,停在(3,0)<br />
+L2 → X-1,停在(1,0)<br />
+U3 → Y+3,停在(1,3)<br />
+D1 → Y-1,停在(1,2)<br />
+最終位置 (1,2)</td></tr></table></html>
+

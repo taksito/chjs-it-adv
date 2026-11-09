@@ -1,0 +1,29 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>大富翁</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：4 ｜ 分類：練習題 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=4'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>大富翁</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>有一條環形棋盤，共有 N 格，每一格上都標示著金錢變化，可能是「獲得金錢」（正值）、「失去金錢」（負值）或「沒有變化」（0）。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>玩家一開始站在第 1 格，起始金額為 0。 接著依序輸入骰子點數，代表玩家往前移動的步數。 每次移動後，落在的新格子會立即結算金錢變化。 若該格需要失去金錢，但玩家的金額不足，則只會扣到 0 元，不會變成負數。 棋盤是環形的，當超過第 N 格時，會回到第 1 格繼續往前走。 注意：玩家剛開始站在第 1 格時，不會結算金額，只有移動後才會結算。 請計算所有骰子點數執行完畢後，玩家的最終金額。 輸入格式 第一行：整數 N，代表棋盤的格數。 第二行：輸入 N 個整數，依序代表第 1 格到第 N 格的金錢變化。 第三行：整數 M，代表骰子的次數。 第四行：輸入 M 個整數，代表每次骰到的點數。 輸出格式：輸出一個整數，代表玩家最後的金額。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>5<br>10 -5 0 20 -10<br>3<br>1 2 3</td><td>15</td><td>起始在第 1 格，金額 0<br />
+走 1 → 到第 2 格（-5）：扣到 0 → 金額 0<br />
+走 2 → 到第 4 格（+20）：金額 20<br />
+走 3 → 從第 4 格往前 3 步 → 到第 2 格（-5）：20 → 15<br />
+最終金額 = 15<br />
+</td></tr><tr><td>4<br>50 -20 10 -5<br>4<br>4 1 1 1<br></td><td>35</td><td>起始在第 1 格，金額 0<br />
+走 4 → 到第 1 格：+50 → 50<br />
+走 1 → 到第 2 格：-20 → 30<br />
+走 1 → 到第 3 格：+10 → 40<br />
+走 1 → 到第 4 格：-5 → 35<br />
+最終金額 = 35<br />
+</td></tr><tr><td>3<br>-10 5 -5<br>2<br>1 2<br></td><td>0</td><td>起始在第 1 格，金額 0<br />
+走 1 → 到第 2 格（+5）→ 金額 5<br />
+走 2 → 到第 1 格（-10）→ 扣到0<br />
+最終金額 = 0</td></tr><tr><td>2<br>50 -30<br>2<br>6 6<br></td><td>100</td><td>起始在第 1 格，金額 0<br />
+第一次骰 6：<br />
+從第 1 格往前走 6 步，棋盤只有 2 格，所以繞了 3 圈又回到第 1 格<br />
+結算：+50 → 金額 50<br />
+第二次骰 6：<br />
+再往前走 6 步，同樣繞了 3 圈又回到第 1 格<br />
+結算：+50 → 金額 100<br />
+最終金額 = 100<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+</td></tr></table></html>
+

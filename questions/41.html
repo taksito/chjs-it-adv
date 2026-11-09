@@ -1,0 +1,18 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>航運費用計算</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：41 ｜ 分類：114年新北市國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=41'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>航運費用計算</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>大運河航道共有 1 號至 20 號 停靠站，為了調節不同區域的水位，系統將 10 號站 設為核心水門（閘門）。船隻在航行時，若必須開啟水門提升或降低水位，則會產生額外費用。<br />
+</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>計費規則如下：<br />
+1. 基本通行費：若航行路徑未跨越水門<br />
+（起訖站皆在 10 號站(含)之前，或皆在 10 號站(含)之後），<br />
+收費 10 點。<br />
+2. 水門操作費：若航行路徑「跨越」第 10 號站<br />
+（即其中一站小於(不含)10 號，另一站大於(不含)10 號站），則費用加倍，收費 20 點。<br />
+3. 小船優惠：若船隻排水量數值 未滿(不含)12，則視為小型船隻，通行費享半價優惠（5 折）。<br />
+請撰寫一個程式，讀入起點站編號、終點站編號與船隻重量，計算應付之通行費。<br />
+輸入說明<br />
+輸入為三個整數，依次為：<br />
+起點編號, 終點編號, 船隻重量<br />
+• 起點、終點：範圍為 1–20 的整數。<br />
+• 排水量：正整數。<br />
+輸出說明<br />
+輸出一個整數，代表應付通行費（單位：點）。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>5 8 18</td><td>10</td><td>第 5 站航行至第 8 站，排水量 18，屬大型船，沒啟動水門，收費 10 點</td></tr><tr><td>7 12 20</td><td>20</td><td>第 7 站航行到第 12 站，排水量 20，屬大型船，有啟動水門，收費 20 點</td></tr><tr><td>13 10 8</td><td>5</td><td>第 13 站航行到第 10 站，排水量 8，屬小型船，沒啟<br />
+動水門，打五折，收費 5 點</td></tr></table></html>
+

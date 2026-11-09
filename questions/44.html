@@ -1,0 +1,25 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>王牌教練</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：44 ｜ 分類：114年新北市國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=44'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>王牌教練</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>你是學校田徑隊的教練，現在有 4 或 5 名選手 準備參加 400 公尺接力賽。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>接力賽需要 4 名選手上場，若有第 5 名選手，則作為「替補」，不一定上場。<br />
+對於每一位選手，我們知道兩個數值：<br />
+• 跑完全程所需時間（單位：秒）<br />
+• 接棒動作所需時間（單位：秒）<br />
+在比賽中，總時間的計算方式如下：<br />
+1. 總跑步時間 =實際上場的 4 名選手，各自跑步時間的總和。<br />
+2. 接棒時間：接力共有 4 棒，因此有 3 次接棒：<br />
+第 1 棒 → 第 2 棒、第 2 棒 → 第 3 棒、第 3 棒 → 第 4 棒。<br />
+每一次接棒的時間，為這兩位選手的「接棒時間中較大的那一個」。<br />
+因此，第 1 棒和第 4 棒各只參與 1 次接棒，第 2 棒和第 3 棒各參與 2 次接棒。<br />
+你的目標是：<br />
+從這 N 名選手（4 &le; N &le; 5）中選出 4 人上場（如果剛好是 4 人就全員上場），並決定他們的出<br />
+場順序（第 1 棒到第 4 棒），讓總時間最小。<br />
+輸入說明<br />
+共有 1+2N 個輸入：<br />
+• 第 1 個輸入為整數 N，代表選手人數，且 4 &le; N &le; 5。<br />
+• 接下來 2*N 個輸入：每二個 1 組，有 2 個正整數 r, b，分別代表該選手跑完全程所需時間<br />
+（秒）、接棒動作所需時間（秒）。<br />
+輸出說明<br />
+• 請輸出一個整數，代表在最佳安排下，整隊接力的最短總時間（單位：秒）。<br />
+</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>4<br>10 1 10 1 10 1 10 1</td><td>43</td><td>四位選手的素質都一樣，接棒三次總計 10+10+10+10+1+1+1 共 43 秒</td></tr><tr><td>4<br>13 1 9 4 12 2 11 3</td><td>54</td><td>選手編號 2 3 1 4 排列，計算出最<br />
+短秒數為<br />
+9+12+13+11+4+2+3=54 秒</td></tr><tr><td>5<br>12 3 15 4 13 2 11 6 11 1</td><td>58</td><td>選手編號 5 3 1 4 排列，計算出最短秒數為<br />
+11+13+12+11+2+3+6=58 秒</td></tr></table></html>
+

@@ -1,0 +1,18 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>我的健康小管家</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：42 ｜ 分類：114年新北市國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=42'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>我的健康小管家</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>BMR 指人體在休息狀態下，維持新陳代謝所需的熱量，例如：呼吸、器官運作、體溫維持等，即使整天躺著不動也會消耗的最低熱量。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>BMR 會隨著年紀增加或體重減輕而降低，會隨著肌肉量增加而<br />
+上升。 這種維持生命所需消耗的最低熱量，就叫做 基礎代謝率 (BMR)。BMR 就像是我們身體的「待機電力」。<br />
+BMR 簡易計算<br />
+我們使用一個簡化的 BMR 公式（參考女性 BMR 公式），並將年齡固定為一個數字，只讓程式根據體重和身高來計算。我們固定年齡為 14 歲，簡化後 BMR 估算公式如下：<br />
+BMR = 655 + (9.6 *體重( kg)) + (1.8 *身高(cm)) - (4.7 *14)<br />
+程式計算出 BMR 數值( 需四捨五入至整數)後，會用這個標準來分類<br />
+<br />
+<table style="width:100%;border-collapse:collapse;text-align:left;font-family:sans-serif;"><thead><tr style="background-color:#f2f2f2;font-weight:bold;"><td style="border:1px solid #000;padding:8px;">BMR 數值 (大卡)</td><td style="border:1px solid #000;padding:8px;">基礎能量等級</td></tr></thead><tbody><tr><td style="border:1px solid #000;padding:8px;">小於 1200</td><td style="border:1px solid #000;padding:8px;">極低能量</td></tr><tr><td style="border:1px solid #000;padding:8px;">1200 到 1499</td><td style="border:1px solid #000;padding:8px;">較低能量</td></tr><tr><td style="border:1px solid #000;padding:8px;">1500 到 1799</td><td style="border:1px solid #000;padding:8px;">標準能量</td></tr><tr><td style="border:1px solid #000;padding:8px;">1800 到 2099</td><td style="border:1px solid #000;padding:8px;">較高能量</td></tr><tr><td style="border:1px solid #000;padding:8px;">大於 2100 以上</td><td style="border:1px solid #000;padding:8px;">極高能量</td></tr></tbody></table><br />
+<br />
+輸入說明<br />
+輸入為二個正整數，依次輸入：<br />
+身高(cm)<br />
+體重(kg)<br />
+</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>170<br>55</td><td>1423 較低能量</td><td>655+(9.6*55)+(1.8*170)-(4.7*14)=1423.2 四捨五入取整數 1423<br />
+1423 介於 1200 到 1499 輸出較低能量<br />
+</td></tr><tr><td>175<br>70<br></td><td>1576 標準能量</td><td>655+(9.6*70)+(1.8*175)-(4.7*14)=1576.2 取整數 1576<br />
+1576 介於 1500 到 1799 輸出 標準能量</td></tr></table></html>
+

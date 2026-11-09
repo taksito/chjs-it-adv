@@ -1,0 +1,23 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>數位顯示器</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：81 ｜ 分類：114年新竹市國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=81'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>數位顯示器</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>七段顯示器是一種常見的數字顯示裝置，由 7 條 LED 燈條組成，可用來顯示數字 0?9。 </td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>每個數字所需點亮的 LED 燈條數量如下表所示： <br />
+<img src="../assets/81-1.jpg"><br />
+現在給定 N 條可用的 LED 燈條，請你使用這些燈條組成一個「數字（可為雙位<br />
+數）」，並且必須符合以下規則：<br />
+1. 數字（0-9）最多只能各使用一次<br />
+2. 組成的數字不可有前導零（除非答案本身就是 0）<br />
+3. 組成的數字最多只能有 2 位<br />
+請設計一個程式，找出在符合上述條件下：<br />
+● 可以組成的最大值<br />
+● 若無法使用 1 位數或 2 位數剛好用完所有 N 條 LED 燈條，請輸出 -1。<br />
+<br />
+輸入格式：<br />
+一行：一個整數 N<br />
+● N：可用的 LED 燈條數<br />
+● 2 &le; N &le; 30<br />
+<br />
+輸出格式：<br />
+一行：可組成的最大值<br />
+● 最大值＜ 100 <br />
+</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>3</td><td>7</td><td>3 條燈管，可以組成數字 7</td></tr><tr><td>7</td><td>74</td><td>7(3 條) + 4(4 條) = 7<br />
+可以組成的兩位數包含：74、47<br />
+74 為可組成的最大值</td></tr></table></html>
+

@@ -1,0 +1,19 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>智慧倉儲</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：43 ｜ 分類：114年新北市國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=43'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>智慧倉儲</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>螃蟹超商是購物頻道的取貨店，店面有三種尺寸的貨物櫃子：大櫃子、中櫃子、小櫃子，各有一定數量。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>今天店員要把一批貨物放進櫃子中，每個貨物都有「長、寬、高」三個尺寸（單位：公分），並遵守以下規則：<br />
+1. 一個櫃子只能放一個貨物。<br />
+2. 若貨物在「長、寬、高」任一方向 超過 80 公分，只能放進 大櫃子。<br />
+3. 否則，若貨物在「長、寬、高」任一方向 超過 30 公分但不超過 80 公分（30 < 尺寸 &lt; 80），可以放進 中櫃子或大櫃子。<br />
+4. 其餘貨物（三邊尺寸皆 < 30 公分），可以放進 小櫃子、中櫃子或大櫃子。<br />
+5. 在貨物可以擺放進去的前提下，必須盡可能選擇尺寸較小的櫃子（優先使用小櫃子，其次中櫃子，最後才使用大櫃子），以節省空間。<br />
+6. 如果對某件貨物來說，所有可使用的櫃子尺寸都已經用完（沒有空櫃可用），則該貨物無法被放入任何櫃子。<br />
+請你依照上述規則，計算：<br />
+• 各尺寸櫃子實際使用了多少個？<br />
+• 共有幾件貨物無法放進任何櫃子？<br />
+輸入說明<br />
+• 前三個輸為三個非負整數 L, M, S，分別代表大、中、小櫃子的數量。<br />
+• 接下來輸入一個正整數 N，代表貨物的件數。<br />
+• 接下來 3*N 個輸入：每三個一組，分別代表該貨物的長、寬、高（公分）。<br />
+輸出說明<br />
+共有四個輸出依序為：<br />
+使用的大櫃子數量、使用的中櫃子數量、使用的小櫃子數量、無法放入任何櫃子的貨物件數所有貨物都依照題目規則，優先使用可以容納該貨物的最小尺寸櫃子。<br />
+</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>2 2 2<br>3<br>30 30 30 30 30 30 30 30 40</td><td>0 1 2 0</td><td>1 個貨物放中櫃子，2 個貨物放小櫃子，都依尺寸放置</td></tr><tr><td>2 1 1<br>3<br>30 30 30 30 30 30 30 30 40</td><td>1 1 1 0</td><td>1 個貨物放中櫃子，1 個貨物放小櫃子，另外一個貨物因為中、小櫃子滿了，放大櫃子。</td></tr><tr><td>1 2 5<br>4<br>60 30 30 30 60 30 30 60 65 100 5 5</td><td>1 2 0 1</td><td>2 個貨物放中櫃子，1 個貨物放大櫃子，另外一個貨物因為中、大櫃子滿了，無法放進去任何櫃子。</td></tr></table></html>
+

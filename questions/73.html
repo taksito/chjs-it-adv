@@ -1,0 +1,17 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>會員入場統計</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：73 ｜ 分類：114年新竹市國中 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=73'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>會員入場統計</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>巨堡商場購物中心的會員卡編號格式為：1 個英文字母 + 4 個數字 + 1 個檢查碼（共 6 碼）。 </td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>為了強化防偽辨識，系統會計算卡號的「總和值」，公式為：<br />
+（英文字母對應數字 + 4 個數字 + 檢查碼）。<br />
+合法卡號判定：若該總和值除以 10 的餘數為 0 或 1，則視為合法卡號。若不合法，該次入場不予計入。<br />
+請統計合法入場的會員中，哪一類別的人數最多。類別定義與對應數字如下：<br />
+1. 普通會員： 字母為 A(11), B(13), C(15)。<br />
+2. 貴賓會員： 字母為 V(17), I(19), P(21)。<br />
+3. 學生會員： 字母為 S(23), T(25), U(27)。<br />
+輸入說明：<br />
+輸入為 2 行：<br />
+● 第一行為一個整數 N，代表掃描的卡號總數。<br />
+● 第二行為 N 個字串（每個 6 碼），代表會員卡號，每個卡號以空格隔開。<br />
+輸出說明：<br />
+輸出人數最多的會員類別名稱。若有多個類別的人數相同且並列最多，請依照「普通會員 貴賓會員 學生會員」的順序輸出，中間以空格隔開。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>2<br>S11114 T00007</td><td>學生會員</td><td>S11114：總和：23(S)+1+1+1+1+4=31。31÷10=3 餘 1（學生會員）。<br />
+T00007：總和：25(T)+0+0+0+0+7=32。32÷10=3 餘 2（不合法）</td></tr><tr><td>3<br>A12347 V00003 S11113</td><td>貴賓會員 學生會員</td><td>1. A12347：總和：11(A)+1+2+3+4+7=28。28÷10=2 餘 8（不合法）。<br />
+2. V00003：總和：17(V)+0+0+0+0+3=20。20÷10=2 餘 0（貴賓會員）。<br />
+3. S11113：總和：23(S)+1+1+1+1+3=30。30÷10=3 餘 0（學生會員）。</td></tr></table></html>
+

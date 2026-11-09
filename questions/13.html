@@ -1,0 +1,16 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>綠能任務挑戰</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：13 ｜ 分類：114桃園市國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=13'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>綠能任務挑戰</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>為了推動淨零城市，玩家要在地圖中收集綠能點數（正值）與應對污染事件（負值）。地圖共有 N 個地點，每個地點代表一種環境事件，可能「吸收碳」（正值）、「排放碳」（負值），或「無變化」（0）。玩家從第 1 個地點出發（初始能量為 0，不算第1個地點的能量值），每次依據骰子的點數移動，並在抵達新地點時計入能量變化。若移動過程中的總能量超過50，會觸發「能源過載」，總能量會維持在50。若移動過程中總能量下降至0(或是小於0)，會觸發「環境危機」，系統會自動啟動緊急裝置補助，把總能量設為5。地圖是環狀的，當超過第 N 格時會回到第1格繼續走。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>請計算所有移動執行完畢後的最終能量值，並輸出過程中曾達到的最高能量值。<br> 輸入格式<br> 第1行：整數 N，代表地圖的地點數量<br>   第2行：N 個整數，依序代表第 1 格到第 N 格的能量變化值，中間以空格隔開<br> 第3行：整數 M，代表骰子的次數<br>   第4行：M 個整數，代表每次骰到的點數，中間以空格隔開<br> 輸出格式<br>   第1行 代表最終能量值50與最高能量值50，中間以空格隔開</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>4<br>25 10 30 -5<br>4<br>1 1 2 1<br></td><td>50 50</td><td>輸入部分<br />
+第1行 代表有4個地點數量<br />
+第2行 代表這4個地點數量的能量變化值<br />
+第3行 代表可以丟4次骰子<br />
+第4行 代表每次骰到的點數<br />
+輸出部分<br />
+第1行 代表最終能量值50與最高能量值50<br />
+</td></tr><tr><td>5<br>10 -5 0 20 -10<br>3<br>1 2 3<br></td><td>20 25</td><td>輸入部分<br />
+第1行 代表有5個地點數量<br />
+第2行 代表這5個地點數量的能量變化值<br />
+第3行 代表可以丟3次骰子<br />
+第4行 代表每次骰到的點數<br />
+輸出部分<br />
+第1行 代表最終能量值20與最高能量值25<br />
+</td></tr></table></html>
+

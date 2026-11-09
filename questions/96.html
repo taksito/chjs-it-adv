@@ -1,0 +1,15 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>熱浪區間</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：96 ｜ 分類：114年度全國賽個人賽國中組題目 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=96'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>熱浪區間</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>氣候變遷使夏季熱浪更加頻繁,自然老師蒐集了各地區一段暑假期間「每日最高氣溫」(以 °C 為單位,且精確至 1 位小數)。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>老師自行定義了熱浪區間為一段連續天數內,可挑選出 2 或多天 (必須包含至少區間內的第一天及最後一天),其最高氣溫達到所訂的高溫門檻且溫度呈現越來越高(遞增)的趨勢。請幫老師寫一個程式找出最長的熱浪區間,並輸出熱浪區間總天數及最早的起始日。<br />
+此問題可以用以下定義說明：<br />
+給定連續 n 天的氣溫：temp[1], temp[2], ..., temp[n]，及所設定的高溫門檻 T。找出若干天 i<sub>1</sub> < i<sub>2</sub> < ... < i<sub>k</sub>，使得 <br />
+每一天都達到門檻：temp[i<sub>1</sub>] &ge; T, temp[i<sub>2</sub>] &ge; T, ..., temp[i<sub>k</sub>] &ge; T；且 <br />
+溫度越來越高：temp[i<sub>1</sub>] < temp[i<sub>2</sub>] < ... < temp[i<sub>k</sub>] <br />
+找出符合條件最長的熱浪 (k)，及最早的起始日(i<sub>1</sub>) 。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>8 32.0<br>25.0 32.1 31.9 31.9 32.3 32.5 31.0 32.5</td><td>5 2</td><td>輸入<br />
+第一行：總共收集了 8 天的最高溫度，且設定高溫門檻為 32.0 度 。<br />
+第二行：這 8 天的最高溫度依序為 25.0, 32.1, 31.9, 31.9, 32.3, 32.5, 31.0, 32.5 度 。<br />
+輸出<br />
+最長的熱浪區間為第 2 天至第 6 天，因為第 2, 5, 6 天的溫度都有達最高溫度門檻 32.0 度，且這三天溫度為遞增 32.1 < 32.3 < 32.5。因此最長熱浪區間為 5 天，且最早起始日是第 2 天 。</td></tr><tr><td>7 34.0<br>35.2 36.3 34.0 28.0 34.1 35.0 36.0</td><td>5 3</td><td>輸入<br />
+第一行：總共收集了 7 天的最高溫度，且設定高溫門檻為 34.0 度 。<br />
+第二行：這 7 天的最高溫度依序為 35.2, 36.3, 34.0, 28.0, 34.1, 35.0, 36.0 度 。<br />
+輸出<br />
+最長的熱浪區間為第 3 天至第 7 天，因為第 3, 5, 6, 7 天的溫度都有達最高溫度門檻 34.0 度，且這四天溫度為遞增 34.0 < 34.1 < 35.0 < 36.0。因此最長熱浪區間為 5 天，且最早起始日是第 3 天 。</td></tr></table></html>
+

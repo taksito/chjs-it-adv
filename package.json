@@ -1,0 +1,8 @@
+{
+  "name": "chjs-it-adv",
+  "version": "0.1.0",
+  "private": true,
+  "description": "資訊競賽題庫、教材與學生程式學習紀錄",
+  "scripts": { "test": "node --test tests/*.test.cjs" },
+  "engines": { "node": ">=20" }
+}

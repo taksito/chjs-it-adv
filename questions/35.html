@@ -1,0 +1,18 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>數位能量方塊實驗</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：35 ｜ 分類：114A校校內評選 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=35'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>數位能量方塊實驗</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>某實驗室正在測試一種「數位能量方塊」電力系統。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>每一輪實驗會擲出三個能量方塊（點數 1–6），系統根據方塊的點數組合（不限輸入順序）來調整累積能量值。<br />
+ 能量調整規則： <br />
+1. 穩定配對（加法）： 若三個方塊中，恰好有兩個點數相同，則以第三個不同的點數作為增量，加進累積能量中。 <br />
+2. 特殊組合（乘除）：     <br />
+* 低階共振組合 {1, 2, 3}： 若三個方塊點數分別為 1、2、3（不限順序，如 2-1-3 也算），累積能量直接減半（無條件捨去至整數）。     <br />
+* 高階共振組合 {4, 5, 6}： 若三個方塊點數分別為 4、5、6（不限順序，如 6-4-5 也算），累積能量直接翻倍（乘以 2）。     <br />
+* 完全同頻（強力增幅）： 若三個方塊點數皆相同，累積能量乘以該點數（如 6-6-6 為 6 倍）。 <br />
+3. 無效運作與崩潰重置（狀態管理）：     <br />
+* 不符合以上任何組合時，該輪不產生能量變化。     * 系統崩潰： 若連續三次實驗皆為無效組合，累積能量值直接歸零。 <br />
+輸入說明 <br />
+1. 第 1 個輸入為整數 N，代表實驗輪數。 <br />
+2. 接下來 N×3 個輸入：每三個一組，代表該次實驗的三個方塊點數。 <br />
+輸出說明 <br />
+輸出一個整數，代表最終累積能量值（初始能量為 0）。</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>3<br>2 1 3 6 4 5 2 2 4</td><td>4</td><td>第 1 輪 2 1 3：符合 {1, 2, 3} 組合。初始能量 0 減半仍為 0。<br />
+第 2 輪 6 4 5：符合 {4, 5, 6} 組合。0 翻倍仍為 0。<br />
+第 3 輪 2 2 4：符合 「穩定配對」（兩個 2，一個 4）。能量 +4<br />
+</td></tr><tr><td>1<br>2 2 5</td><td>5</td><td></td></tr></table></html>
+

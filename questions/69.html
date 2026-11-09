@@ -1,0 +1,45 @@
+<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><title>金門坑道開關管理</title><style>body{font-family:Arial,sans-serif;max-width:1000px;margin:32px auto;line-height:1.7}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #bbb;padding:10px}img{max-width:100%}</style><p>題庫 ID：69 ｜ 分類：114年金門縣國小 ｜ <a href='https://bdesigner.star-kids.info/blockly/demos/code/index43.php?value=69'>線上原題</a></p><table><tr><td><h2 id=questionTitle style="color: #428bca;"><center>金門坑道開關管理</center></h2></td></tr><tr><th><center>問題描述</th></tr><tr><td style=text-align: justify;>金門地區有許多重要的戰備坑道，為了確保參觀安全，管理單位會透過「坑道開關系統」來控制坑道是否開放。該系統會依照管理人員輸入的操作指令，切換坑道的開放狀態。</td></tr><tr><th>題目說明</th></tr><tr><td style=text-align: justify;>請你撰寫一個程式，根據輸入的指令順序，<strong>模擬坑道開關狀態的變化過程</strong>，並統計坑道成功開放的次數。<br />
+<strong>系統狀態說明</strong><br />
+坑道共有兩種狀態：<br />
+?	<strong>關閉（CLOSED）</strong>：坑道目前未開放。<br />
+?	<strong>開啟（OPEN）</strong>：坑道目前已開放。<br />
+系統一開始一定處於 「關閉（CLOSED）」狀態。<br />
+操作指令說明<br />
+管理人員會依序輸入兩種操作指令，每個指令以一個大寫英文字母表示：<br />
+?	<strong>O：Open</strong>（開啟坑道）<br />
+?	<strong>C：Close</strong>（關閉坑道）<br />
+狀態轉換規則<br />
+請依照下列規則進行狀態切換：<br />
+1.	當坑道處於「關閉（CLOSED）」狀態時：<br />
+?	接收到 O 指令，坑道轉為「開啟（OPEN）」，並記錄一次成功開放。<br />
+?	接收到 C 指令，狀態不變。<br />
+2.	當坑道處於「開啟（OPEN）」狀態時：<br />
+?	接收到 C 指令，坑道轉為「關閉（CLOSED）」。<br />
+?	接收到 O 指令，狀態不變。<br />
+任務說明<br><br />
+請你依序處理所有操作指令，完成以下任務：<br />
+1.	模擬坑道開關狀態的變化。<br />
+2.	每當坑道由「關閉」成功轉為「開啟」時，將開放次數加 1。<br />
+3.	在所有指令處理完成後，輸出：<br />
+?	坑道的<strong>最終狀態</strong><br />
+?	坑道<strong> 成功開放的總次數</strong><br />
+<br />
+<strong>輸入說明</strong><br />
+?	第一行輸入一個整數 N，代表操作指令的數量。<br />
+?	第二行輸入 N 個大寫英文字母（O 或 C），代表操作指令的順序，以空格隔開。<br />
+<strong>輸出說明</strong><br />
+請輸出一行資料，包含兩個內容：<br />
+?	系統最終狀態（OPEN 或 CLOSED）、成功開放的次數（整數），並以空格隔開。<br />
+</td></tr></tr></table><strong><center>範例格式</center></strong><table border=1><tr><td width=30%>使用者輸入</td><td width=30%>輸出</td><td width=40%>範例說明</td></tr><tr><td>5<br>O C O O C</td><td>CLOSED 2</td><td>系統一開始處於「關閉（CLOSED）」狀態<br />
+1.	指令 O：由關閉轉為開啟，成功開放 1 次<br />
+2.	指令 C：由開啟轉為關閉<br />
+3.	指令 O：由關閉轉為開啟，成功開放第 2 次<br />
+4.	指令 O：已是開啟狀態，狀態不變<br />
+5.	指令 C：由開啟轉為關閉<br />
+最終狀態為 CLOSED，成功開放次數為 2。</td></tr><tr><td>4<br>C O C C</td><td>CLOSED 1</td><td>系統一開始處於「關閉（CLOSED）」狀態。<br />
+1.	指令 C：關閉狀態下收到關閉指令，狀態不變<br />
+2.	指令 O：由關閉轉為開啟，成功開放 1 次<br />
+3.	指令 C：由開啟轉為關閉<br />
+4.	指令 C：已是關閉狀態，狀態不變<br />
+最終狀態為 CLOSED，成功開放次數為 1。</td></tr></table></html>
+
