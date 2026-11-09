@@ -1,11 +1,10 @@
 var NTPC_PROVIDER = 'https://openid.ntpc.edu.tw/OpenId/Provider';
 function beginLogin() {
   if(props_().getProperty('OPENID_ENABLED')!=='true')throw new Error('新北OpenID尚未完成部署驗證，請老師先設定。');
-  var allowed=cfg_('ALLOWED_SCHOOL_IDS');if(!allowed.trim())throw new Error('未設定學校代碼。');
   var url=ScriptApp.getService().getUrl();if(!url || !/\/exec$/.test(url))throw new Error('請使用已部署的正式網址。');
   var state=token_(),verifier=token_(),returnTo=url+'?auth_state='+encodeURIComponent(state);
   CacheService.getScriptCache().put('login:'+state,JSON.stringify({verifierHash:hash_(verifier),returnTo:returnTo,created:Date.now()}),600);
-  var params={'openid.ns':'http://specs.openid.net/auth/2.0','openid.mode':'checkid_setup','openid.return_to':returnTo,'openid.realm':url,'openid.claimed_id':'http://specs.openid.net/auth/2.0/identifier_select','openid.identity':'http://specs.openid.net/auth/2.0/identifier_select','openid.ns.sreg':'http://openid.net/extensions/sreg/1.1','openid.sreg.required':'timezone','openid.sreg.optional':'language'};
+  var params={'openid.ns':'http://specs.openid.net/auth/2.0','openid.mode':'checkid_setup','openid.return_to':returnTo,'openid.realm':url,'openid.claimed_id':'http://specs.openid.net/auth/2.0/identifier_select','openid.identity':'http://specs.openid.net/auth/2.0/identifier_select','openid.ns.sreg':'http://openid.net/extensions/sreg/1.1','openid.sreg.optional':'timezone,language'};
   return {state:state,verifier:verifier,url:NTPC_PROVIDER+'?'+Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k]);}).join('&')};
 }
 function callback_(event) {
@@ -21,7 +20,7 @@ function callback_(event) {
     var payload={};Object.keys(p).filter(function(k){return k.indexOf('openid.')===0;}).forEach(function(k){payload[k]=p[k];});payload['openid.mode']='check_authentication';
     var result=UrlFetchApp.fetch(NTPC_PROVIDER,{method:'post',payload:payload,followRedirects:false,muteHttpExceptions:true});
     if(result.getResponseCode()!==200 || !/^is_valid:true\s*$/m.test(result.getContentText().replace(/\r/g,'')))throw new Error('新北OpenID簽章驗證失敗。');
-    var attr=signedSreg_(p,signed),school=allowedSchool_(attr.timezone,cfg_('ALLOWED_SCHOOL_IDS').split(',').map(function(s){return s.trim();}));
+    var attr=signedSreg_(p,signed),school=observedSchool_(attr.timezone);
     locked_(function(){
       var nonceKey='nonce:'+hash_(p['openid.response_nonce']);if(props_().getProperty(nonceKey))throw new Error('登入回應重複使用。');
       props_().setProperty(nonceKey,String(Date.now()));
@@ -30,7 +29,7 @@ function callback_(event) {
       var student=rows_('Students').find(function(r){return r.subject_hash===hash;});
       var now=new Date().toISOString();
       if(student && !bool_(student.active))throw new Error('此帳號已停用。');
-      if(student && student.school_id!==school)throw new Error('帳號學校已改變，請老師確認原學習紀錄。');
+      if(student && school && student.school_id!==school){student.school_id=school;student.updated_at=now;replace_('Students','student_id',student.student_id,student);}
       if(!student){student={student_id:'stu_'+id_(),subject_hash:hash,school_id:school,school_year:cfg_('SCHOOL_YEAR'),class_code:'',seat:'',role:'student',active:true,created_at:now,updated_at:now};append_('Students',student);}
       login.studentId=student.student_id;login.subjectHash=hash;
       CacheService.getScriptCache().put('login:'+state,JSON.stringify(login),180);

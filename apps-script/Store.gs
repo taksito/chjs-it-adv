@@ -43,7 +43,7 @@ function getWorkspace(session) { return summary_(actor_(session,false)); }
 function saveProfile(session,profile) {
   return locked_(function(){var p=actor_(session,false), fields=validateProfile_(profile);
     if(p.class_code && (p.class_code!==fields.class_code || String(p.seat)!==fields.seat || p.school_year!==fields.school_year))throw new Error('已綁定的班級座號請由老師更正。');
-    var conflict=rows_('Students').some(function(r){return r.student_id!==p.student_id && bool_(r.active) && r.school_id===p.school_id && r.school_year===fields.school_year && r.class_code===fields.class_code && String(r.seat)===fields.seat;});
+    var conflict=p.school_id && rows_('Students').some(function(r){return r.student_id!==p.student_id && bool_(r.active) && r.school_id===p.school_id && r.school_year===fields.school_year && r.class_code===fields.class_code && String(r.seat)===fields.seat;});
     if(conflict)throw new Error('此學年度班級座號已有帳號綁定，請老師協助確認。');
     Object.assign(p,fields,{updated_at:new Date().toISOString()});replace_('Students','student_id',p.student_id,p);return publicPerson_(p);});
 }
@@ -52,9 +52,9 @@ function logout(session) { if(/^[a-f0-9]{64}$/.test(String(session||'')))CacheSe
 /** Editor-only initializer. All functions ending in _ are hidden from google.script.run. */
 function setup_() {
   // Set these Script Properties before running: DATABASE_ID, SUBMISSIONS_FOLDER_ID,
-  // BACKUPS_FOLDER_ID, ALLOWED_SCHOOL_IDS, SCHOOL_YEAR. Deployment URL is read from ScriptApp.
+  // BACKUPS_FOLDER_ID, SCHOOL_YEAR. Deployment URL is read from ScriptApp.
   Object.keys(DB_SCHEMA).forEach(sheet_);
   ['SUBMISSIONS_FOLDER_ID','BACKUPS_FOLDER_ID'].forEach(function(k){DriveApp.getFolderById(cfg_(k)).getName();});
-  cfg_('ALLOWED_SCHOOL_IDS');cfg_('SCHOOL_YEAR');
+  cfg_('SCHOOL_YEAR');
   return {status:'configured',database:db_().getUrl()};
 }

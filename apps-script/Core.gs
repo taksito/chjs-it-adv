@@ -62,7 +62,8 @@ function validateAssertionShape_(p, expectedReturn, now) {
 }
 function signedSreg_(p, signed) {
   var aliases = Object.keys(p).filter(function(k) { return /^openid\.ns\./.test(k) && p[k] === 'http://openid.net/extensions/sreg/1.1'; });
-  if (aliases.length !== 1) throw new Error('缺少授權資料。');
+  if (!aliases.length) return {};
+  if (aliases.length !== 1) throw new Error('授權資料命名空間不符。');
   var alias = aliases[0].slice('openid.ns.'.length);
   if (signed.indexOf('ns.' + alias) < 0) throw new Error('授權命名空間未簽署。');
   var attr = {};
@@ -71,11 +72,13 @@ function signedSreg_(p, signed) {
   });
   return attr;
 }
-function allowedSchool_(timezone, allowed) {
+function observedSchool_(timezone) {
+  // School is optional profile metadata. Every verified NTPC identity may record work.
+  if (!timezone) return '';
   var roles;
-  try { roles = JSON.parse(timezone); } catch (_) { throw new Error('學校授權資料無法解析；請核對新北實際回傳格式。'); }
-  if (!Array.isArray(roles)) throw new Error('學校授權資料須為陣列。');
-  var matches = roles.filter(function(r) { return r && allowed.indexOf(String(r.id)) >= 0 && ['學生','教師','管理員'].indexOf(r.role) >= 0; });
-  if (!matches.length) throw new Error('此帳號不在本課程開放的學校內。');
+  try { roles = JSON.parse(timezone); } catch (_) { return ''; }
+  if (!Array.isArray(roles)) return '';
+  var matches = roles.filter(function(r) { return r && /^[A-Za-z0-9_-]{1,80}$/.test(String(r.id||'')); });
+  if (!matches.length) return '';
   return String(matches[0].id);
 }
