@@ -1,157 +1,231 @@
 {
  "smart": {
-  "undefined": [
-   "when flag clicked // 綠旗只做一件事：廣播重新開始\nbroadcast [重新開始 v]\n",
-   "when I receive [重新開始 v]\n初始化資料 :: custom\nset [下一畫面 v] to [開始]\nbroadcast [切換畫面 v]\n",
-   "define 初始化資料\nset [目前標籤 v] to [0]\nset [狀態 v] to [等待]\nset [輪次 v] to [1]\ndelete all of [紀錄編號 v]\ndelete all of [紀錄輪次 v]\ndelete all of [統計數量 v]\ndelete all of [每輪數量 v]\nrepeat (length of [圖卡名稱 v])\nadd [0] to [統計數量 v]\nend\nadd [0] to [每輪數量 v]\n",
-   "when I receive [切換畫面 v] // 畫面切換的唯一入口：任何角色要換頁，只要設定「下一畫面」再廣播「切換畫面」\nbroadcast [清除畫面 v] and wait\nswitch backdrop to (下一畫面)\nset [畫面 v] to (下一畫面)\nbroadcast [進入畫面 v]\n",
-   "when I receive [清除畫面 v]\nerase all // 清掉畫筆畫的圖表；資料清單不在這裡清\n",
-   "when [0 v] key pressed // 【模擬】0 = 空白（移開圖卡）。接上 ML2Scratch 後刪除這四段按鍵程式\nset [目前標籤 v] to [0]\n",
-   "when [1 v] key pressed\nset [目前標籤 v] to [1]\n",
-   "when [2 v] key pressed\nset [目前標籤 v] to [2]\n",
-   "when [3 v] key pressed\nset [目前標籤 v] to [3]\n"
+  "sprites": {
+   "Stage": [
+    "when flag clicked // 綠旗只做一件事：廣播重新開始\nbroadcast [重新開始 v]\n",
+    "when I receive [重新開始 v]\n初始化資料 :: custom\nset [下一畫面 v] to [開始]\nbroadcast [切換畫面 v]\n",
+    "define 初始化資料\nset [目前標籤 v] to [0]\nset [狀態 v] to [等待]\nset [輪次 v] to [1]\ndelete all of [紀錄編號 v]\ndelete all of [紀錄輪次 v]\ndelete all of [統計數量 v]\ndelete all of [每輪數量 v]\nrepeat (length of [圖卡名稱 v])\nadd [0] to [統計數量 v]\nend\nadd [0] to [每輪數量 v]\n",
+    "when I receive [切換畫面 v] // 畫面切換的唯一入口：任何角色要換頁，只要設定「下一畫面」再廣播「切換畫面」\nbroadcast [清除畫面 v] and wait\nswitch backdrop to (下一畫面)\nset [畫面 v] to (下一畫面)\nbroadcast [進入畫面 v]\n",
+    "when I receive [清除畫面 v]\nerase all // 清掉畫筆畫的圖表；資料清單不在這裡清\n",
+    "when [0 v] key pressed // 【模擬】0 = 空白（移開圖卡）。接上 ML2Scratch 後刪除這四段按鍵程式\nset [目前標籤 v] to [0]\n",
+    "when [1 v] key pressed\nset [目前標籤 v] to [1]\n",
+    "when [2 v] key pressed\nset [目前標籤 v] to [2]\n",
+    "when [3 v] key pressed\nset [目前標籤 v] to [3]\n"
+   ],
+   "開始按鈕": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [開始]> then\ngo to x: (0) y: (-120)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nset [下一畫面 v] to [辨識]\nbroadcast [切換畫面 v]\n"
+   ],
+   "辨識核心": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v] // 只在辨識畫面跑主迴圈；離開畫面時迴圈自動結束\nif <(畫面) = [辨識]> then\ngo to x: (-170) y: (135)\nshow\nset [狀態 v] to [等待]\nset [候選編號 v] to [0]\nset [連續次數 v] to [0]\nset [待存編號 v] to [0]\nset [空白次數 v] to [0]\nrepeat until <not <(畫面) = [辨識]>>\n讀取辨識標籤 :: custom\n判斷審核 :: custom\n更新提示 :: custom\nwait (取樣間隔) seconds\nend\nend\n",
+    "define 讀取辨識標籤 // 【比賽時改這裡】放入：設定 目前標籤 為 (label)（ML2Scratch）。若模型的空白類別不是 0，在這裡轉成 0。模擬時由舞台按鍵 0–3 設定。\n",
+    "define 判斷審核 // 學生 B 的核心：等待/辨識中 → 同一編號連續 5 次 → 預覽；預覽時回到 0 並穩定（空白門檻）才記錄\nif <(狀態) = [預覽]> then\nif <(目前標籤) = [0]> then\nchange [空白次數 v] by (1)\nif <not <(空白次數) < (空白門檻)>> then\n記錄一筆 :: custom\nend\nelse\nset [空白次數 v] to [0]\nend\nelse\nif <(目前標籤) = [0]> then\nset [連續次數 v] to [0]\nset [候選編號 v] to [0]\nset [狀態 v] to [等待]\nelse\nif <(目前標籤) = (候選編號)> then\nchange [連續次數 v] by (1)\nelse\nset [候選編號 v] to (目前標籤)\nset [連續次數 v] to [1]\nset [狀態 v] to [辨識中]\nend\nif <not <(連續次數) < (需要次數)>> then\nset [待存編號 v] to (候選編號)\nset [狀態 v] to [預覽]\nset [空白次數 v] to [0]\nbroadcast [顯示預覽 v]\nend\nend\nend\n",
+    "define 記錄一筆 // 唯一寫入正式紀錄的地方\nadd (待存編號) to [紀錄編號 v]\nadd (輪次) to [紀錄輪次 v]\nreplace item (待存編號) of [統計數量 v] with ((item (待存編號) of [統計數量 v]) + (1))\nreplace item (輪次) of [每輪數量 v] with ((item (輪次) of [每輪數量 v]) + (1))\nbroadcast [已記錄 v]\nset [狀態 v] to [等待]\nset [候選編號 v] to [0]\nset [連續次數 v] to [0]\nset [待存編號 v] to [0]\n",
+    "define 更新提示\nif <(狀態) = [等待]> then\nsay [請把圖卡放到鏡頭前]\nend\nif <(狀態) = [辨識中]> then\nsay (join (join (join (join (join [辨識中：] (item (候選編號) of [圖卡名稱 v])) [ ]) (連續次數)) [/]) (需要次數))\nend\nif <(狀態) = [預覽]> then\nif <<not <(目前標籤) = [0]>> and <not <(目前標籤) = (待存編號)>>> then\nsay [換了另一張卡？請先移開圖卡]\nelse\nsay (join (join [結果：] (item (待存編號) of [圖卡名稱 v])) [。正確就移開圖卡；錯了按重新辨識])\nend\nend\n"
+   ],
+   "重新辨識": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [__不自動顯示__]> then\ngo to x: (150) y: (-60)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nset [待存編號 v] to [0]\nset [候選編號 v] to [0]\nset [連續次數 v] to [0]\nset [空白次數 v] to [0]\nset [狀態 v] to [等待]\nhide\n",
+    "when I receive [顯示預覽 v] // 只有在預覽時出現：這就是「錯了可以更正」的時機\nif <(畫面) = [辨識]> then\ngo to x: (150) y: (-60)\nshow\ngo to [front v] layer\nend\n",
+    "when I receive [已記錄 v]\nhide\n"
+   ],
+   "訊息": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [已記錄 v]\ngo to x: (-40) y: (-120)\nshow\nsay (join [已記錄：] (item (item (length of [紀錄編號 v]) of [紀錄編號 v]) of [圖卡名稱 v])) for (1.5) seconds\nhide\n"
+   ],
+   "下一輪": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [辨識]> then\ngo to x: (-150) y: (-140)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nif <(狀態) = [等待]> then\nchange [輪次 v] by (1)\nadd [0] to [每輪數量 v]\nsay (join (join [第 ] (輪次)) [ 輪開始]) for (1) seconds\nelse\nsay [請先完成目前這張圖卡] for (1) seconds\nend\n"
+   ],
+   "看統計": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [辨識]> then\ngo to x: (150) y: (-140)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nif <(狀態) = [等待]> then\nset [下一畫面 v] to [統計]\nbroadcast [切換畫面 v]\nelse\nsay [請先完成目前這張圖卡] for (1) seconds\nend\n"
+   ],
+   "圖表": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [統計]> then\n畫長條圖 :: custom\n畫折線圖 :: custom\ngo to x: (-200) y: (125)\nshow\nsay (圖例)\nend\n",
+    "define 畫長條圖\nset [最大值 v] to [1]\nset [i v] to [1]\nrepeat (length of [統計數量 v])\nif <(item (i) of [統計數量 v]) > (最大值)> then\nset [最大值 v] to (item (i) of [統計數量 v])\nend\nchange [i v] by (1)\nend\nset [單位高度 v] to ((130) / (最大值))\nset pen size to (2)\nset pen color to [#333333]\ngo to x: (-220) y: (-60)\npen down\ngo to x: (-20) y: (-60)\npen up\ngo to x: (-220) y: (-60)\npen down\ngo to x: (-220) y: (75)\npen up\nset pen size to (22)\nset pen color to [#4c97ff]\nset [i v] to [1]\nset [圖例 v] to [長條]\nrepeat (length of [統計數量 v])\nset [x座標 v] to ((-220) + ((i) * ((200) / ((length of [統計數量 v]) + (1)))))\ngo to x: (x座標) y: (-60)\npen down\ngo to x: (x座標) y: ((-60) + ((item (i) of [統計數量 v]) * (單位高度)))\npen up\nset [圖例 v] to (join (圖例) (join [ ] (join (item (i) of [圖卡名稱 v]) (item (i) of [統計數量 v]))))\nchange [i v] by (1)\nend\n",
+    "define 畫折線圖\nset [最大值 v] to [1]\nset [i v] to [1]\nrepeat (length of [每輪數量 v])\nif <(item (i) of [每輪數量 v]) > (最大值)> then\nset [最大值 v] to (item (i) of [每輪數量 v])\nend\nchange [i v] by (1)\nend\nset [單位高度 v] to ((130) / (最大值))\nset pen size to (2)\nset pen color to [#333333]\ngo to x: (20) y: (-60)\npen down\ngo to x: (220) y: (-60)\npen up\ngo to x: (20) y: (-60)\npen down\ngo to x: (20) y: (75)\npen up\nset pen size to (4)\nset pen color to [#ff8c1a]\nset [i v] to [1]\nset [圖例 v] to (join (圖例) [｜每輪])\nrepeat (length of [每輪數量 v])\ngo to x: ((20) + ((i) * ((200) / ((length of [每輪數量 v]) + (1))))) y: ((-60) + ((item (i) of [每輪數量 v]) * (單位高度)))\npen down\nset [圖例 v] to (join (圖例) (join [ ] (item (i) of [每輪數量 v])))\nchange [i v] by (1)\nend\npen up\nset pen size to (12)\nset [i v] to [1]\nrepeat (length of [每輪數量 v])\ngo to x: ((20) + ((i) * ((200) / ((length of [每輪數量 v]) + (1))))) y: ((-60) + ((item (i) of [每輪數量 v]) * (單位高度)))\npen down\npen up\nchange [i v] by (1)\nend\n"
+   ],
+   "繼續辨識": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [統計]> then\ngo to x: (-110) y: (-150)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nset [下一畫面 v] to [辨識]\nbroadcast [切換畫面 v]\n"
+   ],
+   "看結語": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [統計]> then\ngo to x: (110) y: (-150)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nset [下一畫面 v] to [結語]\nbroadcast [切換畫面 v]\n"
+   ],
+   "結語": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [結語]> then\ngo to x: (-170) y: (40)\nshow\n產生結語 :: custom\nend\n",
+    "define 產生結語 // 結語要依「實際紀錄」產生，不要寫死文字\nset [總筆數 v] to (length of [紀錄編號 v])\nset [最多編號 v] to [1]\nset [i v] to [1]\nrepeat (length of [統計數量 v])\nif <(item (i) of [統計數量 v]) > (item (最多編號) of [統計數量 v])> then\nset [最多編號 v] to (i)\nend\nchange [i v] by (1)\nend\nif <(總筆數) = [0]> then\nsay [這次還沒有任何紀錄，按重新開始再試一次。]\nelse\nsay (join (join (join (join (join (join [本次共記錄 ] (總筆數)) [ 筆，最多的是 ]) (item (最多編號) of [圖卡名稱 v])) [（]) (item (最多編號) of [統計數量 v])) [ 筆）。建議：（依題目寫出行動建議）])\nend\n"
+   ],
+   "重新開始": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [結語]> then\ngo to x: (0) y: (-140)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nbroadcast [重新開始 v]\n"
+   ]
+  },
+  "variables": [
+   "畫面",
+   "下一畫面",
+   "目前標籤",
+   "候選編號",
+   "連續次數",
+   "狀態",
+   "待存編號",
+   "空白次數",
+   "輪次",
+   "需要次數",
+   "空白門檻",
+   "取樣間隔",
+   "i",
+   "最大值",
+   "單位高度",
+   "x座標",
+   "總筆數",
+   "最多編號",
+   "圖例"
   ],
-  "開始按鈕": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [開始]> then\ngo to x: (0) y: (-120)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nset [下一畫面 v] to [辨識]\nbroadcast [切換畫面 v]\n"
+  "lists": [
+   "圖卡名稱",
+   "統計數量",
+   "每輪數量",
+   "紀錄編號",
+   "紀錄輪次"
   ],
-  "辨識核心": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v] // 只在辨識畫面跑主迴圈；離開畫面時迴圈自動結束\nif <(畫面) = [辨識]> then\ngo to x: (-170) y: (135)\nshow\nset [狀態 v] to [等待]\nset [候選編號 v] to [0]\nset [連續次數 v] to [0]\nset [待存編號 v] to [0]\nset [空白次數 v] to [0]\nrepeat until <not <(畫面) = [辨識]>>\n讀取辨識標籤 :: custom\n判斷審核 :: custom\n更新提示 :: custom\nwait (取樣間隔) seconds\nend\nend\n",
-   "define 讀取辨識標籤 // 【比賽時改這裡】放入：設定 目前標籤 為 (label)（ML2Scratch）。若模型的空白類別不是 0，在這裡轉成 0。模擬時由舞台按鍵 0–3 設定。\n",
-   "define 判斷審核 // 學生 B 的核心：等待/辨識中 → 同一編號連續 5 次 → 預覽；預覽時回到 0 並穩定（空白門檻）才記錄\nif <(狀態) = [預覽]> then\nif <(目前標籤) = [0]> then\nchange [空白次數 v] by (1)\nif <not <(空白次數) < (空白門檻)>> then\n記錄一筆 :: custom\nend\nelse\nset [空白次數 v] to [0]\nend\nelse\nif <(目前標籤) = [0]> then\nset [連續次數 v] to [0]\nset [候選編號 v] to [0]\nset [狀態 v] to [等待]\nelse\nif <(目前標籤) = (候選編號)> then\nchange [連續次數 v] by (1)\nelse\nset [候選編號 v] to (目前標籤)\nset [連續次數 v] to [1]\nset [狀態 v] to [辨識中]\nend\nif <not <(連續次數) < (需要次數)>> then\nset [待存編號 v] to (候選編號)\nset [狀態 v] to [預覽]\nset [空白次數 v] to [0]\nbroadcast [顯示預覽 v]\nend\nend\nend\n",
-   "define 記錄一筆 // 唯一寫入正式紀錄的地方\nadd (待存編號) to [紀錄編號 v]\nadd (輪次) to [紀錄輪次 v]\nreplace item (待存編號) of [統計數量 v] with ((item (待存編號) of [統計數量 v]) + (1))\nreplace item (輪次) of [每輪數量 v] with ((item (輪次) of [每輪數量 v]) + (1))\nbroadcast [已記錄 v]\nset [狀態 v] to [等待]\nset [候選編號 v] to [0]\nset [連續次數 v] to [0]\nset [待存編號 v] to [0]\n",
-   "define 更新提示\nif <(狀態) = [等待]> then\nsay [請把圖卡放到鏡頭前]\nend\nif <(狀態) = [辨識中]> then\nsay (join (join (join (join (join [辨識中：] (item (候選編號) of [圖卡名稱 v])) [ ]) (連續次數)) [/]) (需要次數))\nend\nif <(狀態) = [預覽]> then\nif <<not <(目前標籤) = [0]>> and <not <(目前標籤) = (待存編號)>>> then\nsay [換了另一張卡？請先移開圖卡]\nelse\nsay (join (join [結果：] (item (待存編號) of [圖卡名稱 v])) [。正確就移開圖卡；錯了按重新辨識])\nend\nend\n"
-  ],
-  "重新辨識": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [__不自動顯示__]> then\ngo to x: (150) y: (-60)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nset [待存編號 v] to [0]\nset [候選編號 v] to [0]\nset [連續次數 v] to [0]\nset [空白次數 v] to [0]\nset [狀態 v] to [等待]\nhide\n",
-   "when I receive [顯示預覽 v] // 只有在預覽時出現：這就是「錯了可以更正」的時機\nif <(畫面) = [辨識]> then\ngo to x: (150) y: (-60)\nshow\ngo to [front v] layer\nend\n",
-   "when I receive [已記錄 v]\nhide\n"
-  ],
-  "訊息": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [已記錄 v]\ngo to x: (-40) y: (-120)\nshow\nsay (join [已記錄：] (item (item (length of [紀錄編號 v]) of [紀錄編號 v]) of [圖卡名稱 v])) for (1.5) seconds\nhide\n"
-  ],
-  "下一輪": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [辨識]> then\ngo to x: (-150) y: (-140)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nif <(狀態) = [等待]> then\nchange [輪次 v] by (1)\nadd [0] to [每輪數量 v]\nsay (join (join [第 ] (輪次)) [ 輪開始]) for (1) seconds\nelse\nsay [請先完成目前這張圖卡] for (1) seconds\nend\n"
-  ],
-  "看統計": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [辨識]> then\ngo to x: (150) y: (-140)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nif <(狀態) = [等待]> then\nset [下一畫面 v] to [統計]\nbroadcast [切換畫面 v]\nelse\nsay [請先完成目前這張圖卡] for (1) seconds\nend\n"
-  ],
-  "圖表": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [統計]> then\n畫長條圖 :: custom\n畫折線圖 :: custom\ngo to x: (-200) y: (125)\nshow\nsay (圖例)\nend\n",
-   "define 畫長條圖\nset [最大值 v] to [1]\nset [i v] to [1]\nrepeat (length of [統計數量 v])\nif <(item (i) of [統計數量 v]) > (最大值)> then\nset [最大值 v] to (item (i) of [統計數量 v])\nend\nchange [i v] by (1)\nend\nset [單位高度 v] to ((130) / (最大值))\nset pen size to (2)\nset pen color to [#333333]\ngo to x: (-220) y: (-60)\npen down\ngo to x: (-20) y: (-60)\npen up\ngo to x: (-220) y: (-60)\npen down\ngo to x: (-220) y: (75)\npen up\nset pen size to (22)\nset pen color to [#4c97ff]\nset [i v] to [1]\nset [圖例 v] to [長條]\nrepeat (length of [統計數量 v])\nset [x座標 v] to ((-220) + ((i) * ((200) / ((length of [統計數量 v]) + (1)))))\ngo to x: (x座標) y: (-60)\npen down\ngo to x: (x座標) y: ((-60) + ((item (i) of [統計數量 v]) * (單位高度)))\npen up\nset [圖例 v] to (join (圖例) (join [ ] (join (item (i) of [圖卡名稱 v]) (item (i) of [統計數量 v]))))\nchange [i v] by (1)\nend\n",
-   "define 畫折線圖\nset [最大值 v] to [1]\nset [i v] to [1]\nrepeat (length of [每輪數量 v])\nif <(item (i) of [每輪數量 v]) > (最大值)> then\nset [最大值 v] to (item (i) of [每輪數量 v])\nend\nchange [i v] by (1)\nend\nset [單位高度 v] to ((130) / (最大值))\nset pen size to (2)\nset pen color to [#333333]\ngo to x: (20) y: (-60)\npen down\ngo to x: (220) y: (-60)\npen up\ngo to x: (20) y: (-60)\npen down\ngo to x: (20) y: (75)\npen up\nset pen size to (4)\nset pen color to [#ff8c1a]\nset [i v] to [1]\nset [圖例 v] to (join (圖例) [｜每輪])\nrepeat (length of [每輪數量 v])\ngo to x: ((20) + ((i) * ((200) / ((length of [每輪數量 v]) + (1))))) y: ((-60) + ((item (i) of [每輪數量 v]) * (單位高度)))\npen down\nset [圖例 v] to (join (圖例) (join [ ] (item (i) of [每輪數量 v])))\nchange [i v] by (1)\nend\npen up\nset pen size to (12)\nset [i v] to [1]\nrepeat (length of [每輪數量 v])\ngo to x: ((20) + ((i) * ((200) / ((length of [每輪數量 v]) + (1))))) y: ((-60) + ((item (i) of [每輪數量 v]) * (單位高度)))\npen down\npen up\nchange [i v] by (1)\nend\n"
-  ],
-  "繼續辨識": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [統計]> then\ngo to x: (-110) y: (-150)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nset [下一畫面 v] to [辨識]\nbroadcast [切換畫面 v]\n"
-  ],
-  "看結語": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [統計]> then\ngo to x: (110) y: (-150)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nset [下一畫面 v] to [結語]\nbroadcast [切換畫面 v]\n"
-  ],
-  "結語": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [結語]> then\ngo to x: (-170) y: (40)\nshow\n產生結語 :: custom\nend\n",
-   "define 產生結語 // 結語要依「實際紀錄」產生，不要寫死文字\nset [總筆數 v] to (length of [紀錄編號 v])\nset [最多編號 v] to [1]\nset [i v] to [1]\nrepeat (length of [統計數量 v])\nif <(item (i) of [統計數量 v]) > (item (最多編號) of [統計數量 v])> then\nset [最多編號 v] to (i)\nend\nchange [i v] by (1)\nend\nif <(總筆數) = [0]> then\nsay [這次還沒有任何紀錄，按重新開始再試一次。]\nelse\nsay (join (join (join (join (join (join [本次共記錄 ] (總筆數)) [ 筆，最多的是 ]) (item (最多編號) of [圖卡名稱 v])) [（]) (item (最多編號) of [統計數量 v])) [ 筆）。建議：（依題目寫出行動建議）])\nend\n"
-  ],
-  "重新開始": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [結語]> then\ngo to x: (0) y: (-140)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nbroadcast [重新開始 v]\n"
+  "broadcasts": [
+   "重新開始",
+   "切換畫面",
+   "清除畫面",
+   "進入畫面",
+   "顯示預覽",
+   "已記錄"
   ]
  },
  "life": {
-  "undefined": [
-   "when flag clicked\nbroadcast [重新開始 v]\n",
-   "when I receive [重新開始 v]\n初始化資料 :: custom\nset [下一畫面 v] to [開始]\nbroadcast [切換畫面 v]\n",
-   "define 初始化資料\n清空輸入 :: custom\nset [總計 v] to [0]\ndelete all of [紀錄名稱 v]\ndelete all of [紀錄選項 v]\ndelete all of [紀錄人數 v]\ndelete all of [紀錄金額 v]\n",
-   "define 清空輸入\nset [名稱 v] to []\nset [人數 v] to [1]\nset [選項序號 v] to [1]\nset [錯誤訊息 v] to []\n",
-   "when I receive [再輸入一筆 v]\n清空輸入 :: custom\nset [下一畫面 v] to [輸入]\nbroadcast [切換畫面 v]\n",
-   "when I receive [切換畫面 v] // 畫面切換的唯一入口：任何角色要換頁，只要設定「下一畫面」再廣播「切換畫面」\nbroadcast [清除畫面 v] and wait\nswitch backdrop to (下一畫面)\nset [畫面 v] to (下一畫面)\nbroadcast [進入畫面 v]\n",
-   "when I receive [清除畫面 v]\nerase all // 清掉畫筆畫的圖表；資料清單不在這裡清\n",
-   "when I receive [人數減一 v] // 介面（按鈕、方向鍵、AI 手勢）都只廣播；資料只在這裡改\nif <(人數) > [0]> then\nchange [人數 v] by (-1)\nend\nset [錯誤訊息 v] to []\nbroadcast [更新面板 v]\n",
-   "when I receive [人數加一 v]\nif <(人數) < (人數上限)> then\nchange [人數 v] by (1)\nend\nset [錯誤訊息 v] to []\nbroadcast [更新面板 v]\n",
-   "when I receive [選項上一個 v]\nchange [選項序號 v] by (-1)\nif <(選項序號) < [1]> then\nset [選項序號 v] to (length of [選項 v])\nend\nbroadcast [更新面板 v]\n",
-   "when I receive [選項下一個 v]\nchange [選項序號 v] by (1)\nif <(選項序號) > (length of [選項 v])> then\nset [選項序號 v] to [1]\nend\nbroadcast [更新面板 v]\n",
-   "when [left arrow v] key pressed // 方向鍵＝另一種輸入方式。AI 手勢（Handpose2Scratch 等）也照這樣只廣播同一個訊息\nif <(畫面) = [輸入]> then\nbroadcast [人數減一 v]\nend\n",
-   "when [right arrow v] key pressed\nif <(畫面) = [輸入]> then\nbroadcast [人數加一 v]\nend\n",
-   "when [up arrow v] key pressed\nif <(畫面) = [輸入]> then\nbroadcast [選項上一個 v]\nend\n",
-   "when [down arrow v] key pressed\nif <(畫面) = [輸入]> then\nbroadcast [選項下一個 v]\nend\n",
-   "when I receive [送出資料 v]\n檢查輸入 :: custom\nif <(錯誤訊息) = []> then\n計算結果 :: custom\nset [下一畫面 v] to [結果]\nbroadcast [切換畫面 v]\nelse\nbroadcast [更新面板 v]\nend\n",
-   "define 檢查輸入 // 檢查順序：空白 → 範圍 → 題目限制。錯誤訊息空白才算通過\nset [錯誤訊息 v] to []\nif <(名稱) = []> then\nset [錯誤訊息 v] to [請先輸入名稱]\nend\nif <(人數) < [1]> then\nset [錯誤訊息 v] to [人數至少 1 人]\nend\nif <(人數) > (人數上限)> then\nset [錯誤訊息 v] to (join [人數不能超過 ] (人數上限))\nend\n",
-   "define 計算結果 // 【比賽時改這裡】換成題目的規則。結果文字要寫出「原因」\nset [小計 v] to ((人數) * (item (選項序號) of [單價 v]))\nif <(人數) > [9]> then\nset [小計 v] to (round ((小計) * (0.9)))\nset [結果 v] to (join (join (join (join (join (join (join (名稱) [：]) (item (選項序號) of [選項 v])) [ ]) (人數)) [ 人，滿 10 人打 9 折，共 ]) (小計)) [ 元])\nelse\nset [結果 v] to (join (join (join (join (join (join (join (join (join (名稱) [：]) (item (選項序號) of [選項 v])) [ ]) (人數)) [ 人 × ]) (item (選項序號) of [單價 v])) [ 元 = ]) (小計)) [ 元])\nend\nchange [總計 v] by (小計)\nadd (名稱) to [紀錄名稱 v]\nadd (item (選項序號) of [選項 v]) to [紀錄選項 v]\nadd (人數) to [紀錄人數 v]\nadd (小計) to [紀錄金額 v]\n"
+  "sprites": {
+   "Stage": [
+    "when flag clicked\nbroadcast [重新開始 v]\n",
+    "when I receive [重新開始 v]\n初始化資料 :: custom\nset [下一畫面 v] to [開始]\nbroadcast [切換畫面 v]\n",
+    "define 初始化資料\n清空輸入 :: custom\nset [總計 v] to [0]\ndelete all of [紀錄名稱 v]\ndelete all of [紀錄選項 v]\ndelete all of [紀錄人數 v]\ndelete all of [紀錄金額 v]\n",
+    "define 清空輸入\nset [名稱 v] to []\nset [人數 v] to [1]\nset [選項序號 v] to [1]\nset [錯誤訊息 v] to []\n",
+    "when I receive [再輸入一筆 v]\n清空輸入 :: custom\nset [下一畫面 v] to [輸入]\nbroadcast [切換畫面 v]\n",
+    "when I receive [切換畫面 v] // 畫面切換的唯一入口：任何角色要換頁，只要設定「下一畫面」再廣播「切換畫面」\nbroadcast [清除畫面 v] and wait\nswitch backdrop to (下一畫面)\nset [畫面 v] to (下一畫面)\nbroadcast [進入畫面 v]\n",
+    "when I receive [清除畫面 v]\nerase all // 清掉畫筆畫的圖表；資料清單不在這裡清\n",
+    "when I receive [人數減一 v] // 介面（按鈕、方向鍵、AI 手勢）都只廣播；資料只在這裡改\nif <(人數) > [0]> then\nchange [人數 v] by (-1)\nend\nset [錯誤訊息 v] to []\nbroadcast [更新面板 v]\n",
+    "when I receive [人數加一 v]\nif <(人數) < (人數上限)> then\nchange [人數 v] by (1)\nend\nset [錯誤訊息 v] to []\nbroadcast [更新面板 v]\n",
+    "when I receive [選項上一個 v]\nchange [選項序號 v] by (-1)\nif <(選項序號) < [1]> then\nset [選項序號 v] to (length of [選項 v])\nend\nbroadcast [更新面板 v]\n",
+    "when I receive [選項下一個 v]\nchange [選項序號 v] by (1)\nif <(選項序號) > (length of [選項 v])> then\nset [選項序號 v] to [1]\nend\nbroadcast [更新面板 v]\n",
+    "when [left arrow v] key pressed // 方向鍵＝另一種輸入方式。AI 手勢（Handpose2Scratch 等）也照這樣只廣播同一個訊息\nif <(畫面) = [輸入]> then\nbroadcast [人數減一 v]\nend\n",
+    "when [right arrow v] key pressed\nif <(畫面) = [輸入]> then\nbroadcast [人數加一 v]\nend\n",
+    "when [up arrow v] key pressed\nif <(畫面) = [輸入]> then\nbroadcast [選項上一個 v]\nend\n",
+    "when [down arrow v] key pressed\nif <(畫面) = [輸入]> then\nbroadcast [選項下一個 v]\nend\n",
+    "when I receive [送出資料 v]\n檢查輸入 :: custom\nif <(錯誤訊息) = []> then\n計算結果 :: custom\nset [下一畫面 v] to [結果]\nbroadcast [切換畫面 v]\nelse\nbroadcast [更新面板 v]\nend\n",
+    "define 檢查輸入 // 檢查順序：空白 → 範圍 → 題目限制。錯誤訊息空白才算通過\nset [錯誤訊息 v] to []\nif <(名稱) = []> then\nset [錯誤訊息 v] to [請先輸入名稱]\nend\nif <(人數) < [1]> then\nset [錯誤訊息 v] to [人數至少 1 人]\nend\nif <(人數) > (人數上限)> then\nset [錯誤訊息 v] to (join [人數不能超過 ] (人數上限))\nend\n",
+    "define 計算結果 // 【比賽時改這裡】換成題目的規則。結果文字要寫出「原因」\nset [小計 v] to ((人數) * (item (選項序號) of [單價 v]))\nif <(人數) > [9]> then\nset [小計 v] to (round ((小計) * (0.9)))\nset [結果 v] to (join (join (join (join (join (join (join (名稱) [：]) (item (選項序號) of [選項 v])) [ ]) (人數)) [ 人，滿 10 人打 9 折，共 ]) (小計)) [ 元])\nelse\nset [結果 v] to (join (join (join (join (join (join (join (join (join (名稱) [：]) (item (選項序號) of [選項 v])) [ ]) (人數)) [ 人 × ]) (item (選項序號) of [單價 v])) [ 元 = ]) (小計)) [ 元])\nend\nchange [總計 v] by (小計)\nadd (名稱) to [紀錄名稱 v]\nadd (item (選項序號) of [選項 v]) to [紀錄選項 v]\nadd (人數) to [紀錄人數 v]\nadd (小計) to [紀錄金額 v]\n"
+   ],
+   "開始按鈕": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [開始]> then\ngo to x: (0) y: (-120)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nset [下一畫面 v] to [輸入]\nbroadcast [切換畫面 v]\n"
+   ],
+   "資訊面板": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <not <(畫面) = [開始]>> then\ngo to x: (-210) y: (10)\nshow\nend\nbroadcast [更新面板 v]\n",
+    "when I receive [更新面板 v]\nif <(畫面) = [輸入]> then\nsay (join (join (join (join (join (join (join [名稱：] (名稱)) [　票種：]) (item (選項序號) of [選項 v])) [　人數：]) (人數)) [　]) (錯誤訊息))\nend\nif <(畫面) = [結果]> then\nsay (結果)\nend\nif <(畫面) = [結語]> then\nsay (join (join (join (join [今天共處理 ] (length of [紀錄名稱 v])) [ 筆，總金額 ]) (總計)) [ 元。建議：（依題目寫出提醒或建議）])\nend\n"
+   ],
+   "人數減": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (-150) y: (-40)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nbroadcast [人數減一 v]\n"
+   ],
+   "人數加": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (150) y: (-40)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nbroadcast [人數加一 v]\n"
+   ],
+   "選項上": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (-150) y: (-95)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nbroadcast [選項上一個 v]\n"
+   ],
+   "選項下": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (150) y: (-95)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nbroadcast [選項下一個 v]\n"
+   ],
+   "打字名稱": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (0) y: (-40)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nask [請輸入名稱] and wait\nset [名稱 v] to (answer)\nset [錯誤訊息 v] to []\nbroadcast [更新面板 v]\n"
+   ],
+   "打字人數": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (0) y: (-95)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nask (join (join [請輸入人數（1~] (人數上限)) [）]) and wait\nif <<(answer) = (round (answer))> and <<(answer) > [0]> and <not <(answer) > (人數上限)>>>> then\nset [人數 v] to (answer)\nset [錯誤訊息 v] to []\nelse\nset [錯誤訊息 v] to [人數格式不對，請輸入整數]\nend\nbroadcast [更新面板 v]\n"
+   ],
+   "送出": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (0) y: (-150)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nbroadcast [送出資料 v]\n"
+   ],
+   "再輸入一筆": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [結果]> then\ngo to x: (-110) y: (-140)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nbroadcast [再輸入一筆 v]\n"
+   ],
+   "看結語": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [結果]> then\ngo to x: (110) y: (-140)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nset [下一畫面 v] to [結語]\nbroadcast [切換畫面 v]\n"
+   ],
+   "重新開始": [
+    "when I receive [清除畫面 v]\nhide\n",
+    "when I receive [進入畫面 v]\nif <(畫面) = [結語]> then\ngo to x: (0) y: (-140)\nshow\ngo to [front v] layer\nend\n",
+    "when this sprite clicked\nbroadcast [重新開始 v]\n"
+   ]
+  },
+  "variables": [
+   "畫面",
+   "下一畫面",
+   "名稱",
+   "人數",
+   "人數上限",
+   "選項序號",
+   "錯誤訊息",
+   "小計",
+   "總計",
+   "結果",
+   "i"
   ],
-  "開始按鈕": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [開始]> then\ngo to x: (0) y: (-120)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nset [下一畫面 v] to [輸入]\nbroadcast [切換畫面 v]\n"
+  "lists": [
+   "選項",
+   "單價",
+   "紀錄名稱",
+   "紀錄選項",
+   "紀錄人數",
+   "紀錄金額"
   ],
-  "資訊面板": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <not <(畫面) = [開始]>> then\ngo to x: (-200) y: (40)\nshow\nend\nbroadcast [更新面板 v]\n",
-   "when I receive [更新面板 v]\nif <(畫面) = [輸入]> then\nsay (join (join (join (join (join (join (join [名稱：] (名稱)) [　票種：]) (item (選項序號) of [選項 v])) [　人數：]) (人數)) [　]) (錯誤訊息))\nend\nif <(畫面) = [結果]> then\nsay (結果)\nend\nif <(畫面) = [結語]> then\nsay (join (join (join (join [今天共處理 ] (length of [紀錄名稱 v])) [ 筆，總金額 ]) (總計)) [ 元。建議：（依題目寫出提醒或建議）])\nend\n"
-  ],
-  "人數減": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (-150) y: (-40)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nbroadcast [人數減一 v]\n"
-  ],
-  "人數加": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (150) y: (-40)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nbroadcast [人數加一 v]\n"
-  ],
-  "選項上": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (-150) y: (-95)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nbroadcast [選項上一個 v]\n"
-  ],
-  "選項下": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (150) y: (-95)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nbroadcast [選項下一個 v]\n"
-  ],
-  "打字名稱": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (0) y: (-40)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nask [請輸入名稱] and wait\nset [名稱 v] to (answer)\nset [錯誤訊息 v] to []\nbroadcast [更新面板 v]\n"
-  ],
-  "打字人數": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (0) y: (-95)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nask (join (join [請輸入人數（1~] (人數上限)) [）]) and wait\nif <<(answer) = (round (answer))> and <<(answer) > [0]> and <not <(answer) > (人數上限)>>>> then\nset [人數 v] to (answer)\nset [錯誤訊息 v] to []\nelse\nset [錯誤訊息 v] to [人數格式不對，請輸入整數]\nend\nbroadcast [更新面板 v]\n"
-  ],
-  "送出": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [輸入]> then\ngo to x: (0) y: (-150)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nbroadcast [送出資料 v]\n"
-  ],
-  "再輸入一筆": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [結果]> then\ngo to x: (-110) y: (-140)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nbroadcast [再輸入一筆 v]\n"
-  ],
-  "看結語": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [結果]> then\ngo to x: (110) y: (-140)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nset [下一畫面 v] to [結語]\nbroadcast [切換畫面 v]\n"
-  ],
-  "重新開始": [
-   "when I receive [清除畫面 v]\nhide\n",
-   "when I receive [進入畫面 v]\nif <(畫面) = [結語]> then\ngo to x: (0) y: (-140)\nshow\ngo to [front v] layer\nend\n",
-   "when this sprite clicked\nbroadcast [重新開始 v]\n"
+  "broadcasts": [
+   "重新開始",
+   "切換畫面",
+   "再輸入一筆",
+   "清除畫面",
+   "進入畫面",
+   "人數減一",
+   "更新面板",
+   "人數加一",
+   "選項上一個",
+   "選項下一個",
+   "送出資料"
   ]
  }
 }

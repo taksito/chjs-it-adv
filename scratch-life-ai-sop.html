@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>生活 AI 比賽 SOP｜資訊競賽學習空間</title><link rel="stylesheet" href="teaching.css"><link rel="stylesheet" href="sop.css"></head><body class="scratch"><a class="skip" href="#main">跳至主要內容</a><header><a class="brand" href="index.html"><span class="brand-mark">⌘</span> 資訊競賽學習空間</a><nav aria-label="主要導覽"><a href="index.html">課程首頁</a><a href="scratch.html" aria-current="page">Scratch 競賽</a><a href="bdesigner.html">BDesigner 製作</a></nav></header><main id="main">
+<nav class="group-nav" aria-label="Scratch 組別導覽"><a href="scratch-life-ai.html">← 返回生活 AI 架構</a><a href="scratch-smart-ai-sop.html">智慧 AI SOP</a><a href="scratch-life-ai-sop.html" aria-current="page">生活 AI SOP</a></nav>
+<section class="hero compact"><p class="eyebrow">國中生活 AI 互動組 · 比賽 SOP</p><h1>介面只廣播，資料集中處理。</h1><p class="lead">開始 → 輸入（左右選擇／鍵盤打字）→ 檢查 → 處理 → 結果 → 結語。範本先跑通，再換成題目的資料與規則。</p></section>
+<nav class="lesson-index" aria-label="本頁目錄"><a href="#official">1. 官方規定重點</a><a href="#template">2. 下載範本</a><a href="#timeline">3. 120 分鐘 SOP</a><a href="#plan">4. 讀題拆解表</a><a href="#blocks">5. 完整積木</a><a href="#input">6. 輸入三種寫法</a><a href="#switch">7. 畫面切換</a><a href="#test">8. 測試清單</a><a href="#doc">9. 說明文件</a><a href="#past">10. 歷屆題型</a></nav>
+<section id="official" class="panel"><h2>官方規定重點（116 年度）</h2><div class="table-wrap"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>隊伍</td><td>每隊 2 名學生＋1 名指導老師</td></tr><tr><td>繳交</td><td>作品 <code>.sb3</code>＋程式說明文件 <code>.odt</code></td></tr><tr><td>AI 模組</td><td>ML2Scratch、Facemesh2Scratch、Handpose2Scratch 依題目指定；另可用音樂、畫筆</td></tr><tr><td>評分</td><td>說明文件 15%（問題描述與需求 5%、資料結構與設計 5%、程式設計與流程 5%）＋作品 85%（使用者介面與體驗 25%、<b>功能完整性 40%</b>、問題解決創意 20%）</td></tr><tr><td>培養能力</td><td>問題拆解與演算法思維</td></tr></tbody></table></div><p class="muted">官方資料依 116 年度全國貓咪盃公告整理（2026-12 查閱）；每年規則與題目會變，比賽前請再核對<a href="https://proj.moe.edu.tw/cat/">全國官網</a>與<a href="https://scratch.ntpc.edu.tw/">新北市競賽網</a>。本頁範本與流程是課堂訓練架構，不是官方命題。</p></section>
+<section id="template" class="panel download"><div><p class="eyebrow">標準範本 · 可直接匯入</p><h2>生活 AI 組標準範本</h2><p>下載後用 Scratch（含貓咪盃 Scratch3-AI 1.7.0）「檔案 → 從你的電腦挑選」開啟；不用攝影機就能先用按鍵／滑鼠把流程跑通。</p></div><div class="download-actions"><a class="button" href="templates/life-ai-template.sb3" download>下載 .sb3 範本 ↓</a><a class="button ghost" href="https://turbowarp.org/editor?project_url=https://raw.githubusercontent.com/taksito/chjs-it-adv/main/templates/life-ai-template.sb3" target="_blank" rel="noopener">在 TurboWarp 線上開啟 ↗</a></div></section>
+<section class="panel"><h2>範本已經做好的事</h2><ol class="architecture-flow"><li><b>開始</b><span>情境說明＋開始</span></li><li><b>輸入</b><span>◀ ▶、方向鍵、打字</span></li><li><b>檢查</b><span>空白、範圍、格式</span></li><li><b>處理與結果</b><span>規則運算＋原因</span></li><li><b>結語</b><span>全部紀錄摘要、重新開始</span></li></ol>
+<ul><li>範例情境是「票種 × 人數」計算（滿 10 人 9 折），比賽時把清單與「計算結果」換成題目的規則即可。</li><li>按鈕、方向鍵（← → 調人數、↑ ↓ 換票種）都只<b>廣播</b>；舞台收到後才改資料。以後加 AI 手勢，也只要廣播同一個訊息。</li><li>已用 Scratch 引擎實測：沒填名稱會被擋、打字輸入「abc」會提示、12 人正確打折、結語統計正確。</li></ul></section>
+<section id="timeline" class="panel"><h2>120 分鐘 SOP（A＝介面與互動，B＝資料與規則）</h2><div class="table-wrap"><table><thead><tr><th>時間</th><th>學生 A｜操作介面</th><th>學生 B｜資料與處理</th><th>一起檢查</th></tr></thead><tbody><tr><td>0–15</td><td>讀題，畫畫面流程與每頁按鈕</td><td>讀題，填「讀題拆解表」：輸入、規則、輸出</td><td>約定變數、清單、廣播名稱</td></tr><tr><td>15–40</td><td>開範本，改背景文字、按鈕文字；增減畫面</td><td>改清單資料（選項、單價、限制…），改「檢查輸入」</td><td>40 分：用範本流程能輸入並送出</td></tr><tr><td>40–65</td><td>左右選擇、鍵盤輸入、題目指定的 AI 輸入</td><td>改「計算結果」，結果文字寫出原因；手算 3 組對照</td><td><b>整合點</b>：每種輸入都測一次</td></tr><tr><td>65–85</td><td>結果畫面、結語畫面、操作提示、回饋效果</td><td>紀錄清單、結語統計、例外情況</td><td>每 15 分鐘另存新檔</td></tr><tr><td>85–100</td><td>介面一致性（字級、顏色、位置）</td><td>測試清單全部跑完並修正</td><td>交換操作找錯</td></tr><tr><td>100–120</td><td>說明文件：介面與流程截圖</td><td>說明文件：資料結構、規則、流程</td><td><b>110 分停止新功能</b>，重開檔案驗證</td></tr></tbody></table></div></section>
+<section id="plan" class="panel"><h2>讀題拆解表（第一個 15 分鐘就要寫完）</h2><div class="table-wrap"><table><thead><tr><th>欄位</th><th>例：範本</th><th>你的題目</th></tr></thead><tbody><tr><td>輸入資料（名稱／型別／範圍）</td><td>名稱 文字 必填；人數 整數 1–20；票種 3 選 1</td><td></td></tr><tr><td>用什麼方式輸入</td><td>名稱＝鍵盤；人數＝◀ ▶ 或打字；票種＝◀ ▶</td><td></td></tr><tr><td>資料清單（平行清單）</td><td>選項＋單價；紀錄名稱／選項／人數／金額</td><td></td></tr><tr><td>處理規則（依優先順序）</td><td>小計＝人數×單價；10 人以上 9 折並四捨五入</td><td></td></tr><tr><td>不合法的情況</td><td>名稱空白、人數 0、超過上限、非整數</td><td></td></tr><tr><td>輸出（要顯示什麼、原因）</td><td>金額與打折原因</td><td></td></tr><tr><td>結語</td><td>共幾筆、總金額、建議</td><td></td></tr></tbody></table></div><p><b>範本名稱</b>：廣播 <div class="chips"><code>重新開始</code><code>切換畫面</code><code>再輸入一筆</code><code>清除畫面</code><code>進入畫面</code><code>人數減一</code><code>更新面板</code><code>人數加一</code><code>選項上一個</code><code>選項下一個</code><code>送出資料</code></div> 變數 <div class="chips"><code>畫面</code><code>下一畫面</code><code>名稱</code><code>人數</code><code>人數上限</code><code>選項序號</code><code>錯誤訊息</code><code>小計</code><code>總計</code><code>結果</code><code>i</code></div> 清單 <div class="chips"><code>選項</code><code>單價</code><code>紀錄名稱</code><code>紀錄選項</code><code>紀錄人數</code><code>紀錄金額</code></div></p></section>
+<section id="blocks"><div class="section-heading"><div><p class="eyebrow">與 .sb3 範本同一份來源產生</p><h2>完整積木（點開各角色）</h2></div></div>
+<details class="sprite-blocks" open><summary><b>舞台</b><span>學生 B 主力：初始化、切換畫面、資料改變、檢查輸入、計算結果</span></summary><div class="script-grid"><pre class="blocks">when flag clicked
+broadcast [重新開始 v]</pre><pre class="blocks">when I receive [重新開始 v]
+初始化資料 :: custom
+set [下一畫面 v] to [開始]
+broadcast [切換畫面 v]</pre><pre class="blocks">define 初始化資料
+清空輸入 :: custom
+set [總計 v] to [0]
+delete all of [紀錄名稱 v]
+delete all of [紀錄選項 v]
+delete all of [紀錄人數 v]
+delete all of [紀錄金額 v]</pre><pre class="blocks">define 清空輸入
+set [名稱 v] to []
+set [人數 v] to [1]
+set [選項序號 v] to [1]
+set [錯誤訊息 v] to []</pre><pre class="blocks">when I receive [再輸入一筆 v]
+清空輸入 :: custom
+set [下一畫面 v] to [輸入]
+broadcast [切換畫面 v]</pre><pre class="blocks">when I receive [切換畫面 v] // 畫面切換的唯一入口：任何角色要換頁，只要設定「下一畫面」再廣播「切換畫面」
+broadcast [清除畫面 v] and wait
+switch backdrop to (下一畫面)
+set [畫面 v] to (下一畫面)
+broadcast [進入畫面 v]</pre><pre class="blocks">when I receive [清除畫面 v]
+erase all // 清掉畫筆畫的圖表；資料清單不在這裡清</pre><pre class="blocks">when I receive [人數減一 v] // 介面（按鈕、方向鍵、AI 手勢）都只廣播；資料只在這裡改
+if &lt;(人數) &gt; [0]&gt; then
+change [人數 v] by (-1)
+end
+set [錯誤訊息 v] to []
+broadcast [更新面板 v]</pre><pre class="blocks">when I receive [人數加一 v]
+if &lt;(人數) &lt; (人數上限)&gt; then
+change [人數 v] by (1)
+end
+set [錯誤訊息 v] to []
+broadcast [更新面板 v]</pre><pre class="blocks">when I receive [選項上一個 v]
+change [選項序號 v] by (-1)
+if &lt;(選項序號) &lt; [1]&gt; then
+set [選項序號 v] to (length of [選項 v])
+end
+broadcast [更新面板 v]</pre><pre class="blocks">when I receive [選項下一個 v]
+change [選項序號 v] by (1)
+if &lt;(選項序號) &gt; (length of [選項 v])&gt; then
+set [選項序號 v] to [1]
+end
+broadcast [更新面板 v]</pre><pre class="blocks">when [left arrow v] key pressed // 方向鍵＝另一種輸入方式。AI 手勢（Handpose2Scratch 等）也照這樣只廣播同一個訊息
+if &lt;(畫面) = [輸入]&gt; then
+broadcast [人數減一 v]
+end</pre><pre class="blocks">when [right arrow v] key pressed
+if &lt;(畫面) = [輸入]&gt; then
+broadcast [人數加一 v]
+end</pre><pre class="blocks">when [up arrow v] key pressed
+if &lt;(畫面) = [輸入]&gt; then
+broadcast [選項上一個 v]
+end</pre><pre class="blocks">when [down arrow v] key pressed
+if &lt;(畫面) = [輸入]&gt; then
+broadcast [選項下一個 v]
+end</pre><pre class="blocks">when I receive [送出資料 v]
+檢查輸入 :: custom
+if &lt;(錯誤訊息) = []&gt; then
+計算結果 :: custom
+set [下一畫面 v] to [結果]
+broadcast [切換畫面 v]
+else
+broadcast [更新面板 v]
+end</pre><pre class="blocks">define 檢查輸入 // 檢查順序：空白 → 範圍 → 題目限制。錯誤訊息空白才算通過
+set [錯誤訊息 v] to []
+if &lt;(名稱) = []&gt; then
+set [錯誤訊息 v] to [請先輸入名稱]
+end
+if &lt;(人數) &lt; [1]&gt; then
+set [錯誤訊息 v] to [人數至少 1 人]
+end
+if &lt;(人數) &gt; (人數上限)&gt; then
+set [錯誤訊息 v] to (join [人數不能超過 ] (人數上限))
+end</pre><pre class="blocks">define 計算結果 // 【比賽時改這裡】換成題目的規則。結果文字要寫出「原因」
+set [小計 v] to ((人數) * (item (選項序號) of [單價 v]))
+if &lt;(人數) &gt; [9]&gt; then
+set [小計 v] to (round ((小計) * (0.9)))
+set [結果 v] to (join (join (join (join (join (join (join (名稱) [：]) (item (選項序號) of [選項 v])) [ ]) (人數)) [ 人，滿 10 人打 9 折，共 ]) (小計)) [ 元])
+else
+set [結果 v] to (join (join (join (join (join (join (join (join (join (名稱) [：]) (item (選項序號) of [選項 v])) [ ]) (人數)) [ 人 × ]) (item (選項序號) of [單價 v])) [ 元 = ]) (小計)) [ 元])
+end
+change [總計 v] by (小計)
+add (名稱) to [紀錄名稱 v]
+add (item (選項序號) of [選項 v]) to [紀錄選項 v]
+add (人數) to [紀錄人數 v]
+add (小計) to [紀錄金額 v]</pre></div></details><details class="sprite-blocks"><summary><b>資訊面板</b><span>依畫面顯示輸入狀態、結果、結語</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;not &lt;(畫面) = [開始]&gt;&gt; then
+go to x: (-210) y: (10)
+show
+end
+broadcast [更新面板 v]</pre><pre class="blocks">when I receive [更新面板 v]
+if &lt;(畫面) = [輸入]&gt; then
+say (join (join (join (join (join (join (join [名稱：] (名稱)) [　票種：]) (item (選項序號) of [選項 v])) [　人數：]) (人數)) [　]) (錯誤訊息))
+end
+if &lt;(畫面) = [結果]&gt; then
+say (結果)
+end
+if &lt;(畫面) = [結語]&gt; then
+say (join (join (join (join [今天共處理 ] (length of [紀錄名稱 v])) [ 筆，總金額 ]) (總計)) [ 元。建議：（依題目寫出提醒或建議）])
+end</pre></div></details><details class="sprite-blocks"><summary><b>打字人數</b><span>鍵盤輸入＋格式檢查（整數、範圍）</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [輸入]&gt; then
+go to x: (0) y: (-95)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+ask (join (join [請輸入人數（1~] (人數上限)) [）]) and wait
+if &lt;&lt;(answer) = (round (answer))&gt; and &lt;&lt;(answer) &gt; [0]&gt; and &lt;not &lt;(answer) &gt; (人數上限)&gt;&gt;&gt;&gt; then
+set [人數 v] to (answer)
+set [錯誤訊息 v] to []
+else
+set [錯誤訊息 v] to [人數格式不對，請輸入整數]
+end
+broadcast [更新面板 v]</pre></div></details><details class="sprite-blocks"><summary><b>打字名稱</b><span>鍵盤輸入文字</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [輸入]&gt; then
+go to x: (0) y: (-40)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+ask [請輸入名稱] and wait
+set [名稱 v] to (answer)
+set [錯誤訊息 v] to []
+broadcast [更新面板 v]</pre></div></details><details class="sprite-blocks"><summary><b>人數減</b><span>左右按鈕：只廣播，不直接改資料</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [輸入]&gt; then
+go to x: (-150) y: (-40)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+broadcast [人數減一 v]</pre></div></details><details class="sprite-blocks"><summary><b>送出</b><span>送出 → 舞台檢查 → 結果或錯誤提示</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [輸入]&gt; then
+go to x: (0) y: (-150)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+broadcast [送出資料 v]</pre></div></details><details class="sprite-blocks"><summary><b>開始按鈕</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [開始]&gt; then
+go to x: (0) y: (-120)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+set [下一畫面 v] to [輸入]
+broadcast [切換畫面 v]</pre></div></details><details class="sprite-blocks"><summary><b>人數加</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [輸入]&gt; then
+go to x: (150) y: (-40)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+broadcast [人數加一 v]</pre></div></details><details class="sprite-blocks"><summary><b>選項上</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [輸入]&gt; then
+go to x: (-150) y: (-95)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+broadcast [選項上一個 v]</pre></div></details><details class="sprite-blocks"><summary><b>選項下</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [輸入]&gt; then
+go to x: (150) y: (-95)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+broadcast [選項下一個 v]</pre></div></details><details class="sprite-blocks"><summary><b>再輸入一筆</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [結果]&gt; then
+go to x: (-110) y: (-140)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+broadcast [再輸入一筆 v]</pre></div></details><details class="sprite-blocks"><summary><b>看結語</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [結果]&gt; then
+go to x: (110) y: (-140)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+set [下一畫面 v] to [結語]
+broadcast [切換畫面 v]</pre></div></details><details class="sprite-blocks"><summary><b>重新開始</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [結語]&gt; then
+go to x: (0) y: (-140)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+broadcast [重新開始 v]</pre></div></details></section>
+<section id="input" class="panel"><h2>輸入的三種寫法</h2><div class="intro-grid"><div><h3>點選左右</h3><ul><li>按鈕被點擊 → 廣播「人數加一」</li><li>舞台檢查上下限再改變數</li><li>清單選項用「序號」循環：超過長度回到 1</li></ul></div><div><h3>鍵盤打字</h3><ul><li>詢問並等待 → 檢查 (答案) 再存</li><li>整數檢查：答案 = 四捨五入(答案)</li><li>範圍檢查：大於 0 且不大於上限</li></ul></div></div><p>題目若指定 AI 模組（例如手勢、臉部），把偵測結果當成第四種輸入：偵測到動作 → 廣播同一個訊息，<b>規則程式完全不用改</b>，再加冷卻時間避免一次觸發多下。</p></section>
+<section id="switch" class="panel"><h2>畫面切換規則（兩組共用）</h2><p class="scene-flow">設定「下一畫面」→ 廣播「切換畫面」→ 舞台：<b>廣播「清除畫面」並等待</b> → 換背景 → 設定「畫面」→ 廣播「進入畫面」</p><ul><li>每個角色都有兩段固定程式：收到「清除畫面」就隱藏；收到「進入畫面」時，<b>如果 畫面 = 自己的畫面</b>才顯示。</li><li>畫筆圖表由舞台在「清除畫面」時清掉；<b>資料清單不在這裡清</b>，只有「重新開始」才重設。</li><li>迴圈用「重複直到 畫面 ≠ 本畫面」，離開畫面後自動結束，不會有舊按鈕或舊迴圈殘留。</li><li>新增畫面只要三步：舞台新增背景（名稱＝畫面名稱）→ 複製一個按鈕角色 → 改「如果 畫面 = …」與按下後的「下一畫面」。</li></ul></section>
+<section id="test" class="panel"><h2>測試清單（功能完整性 40%）</h2><div class="table-wrap"><table><thead><tr><th>操作</th><th>預期結果</th><th>✓</th></tr></thead><tbody><tr><td>什麼都沒輸入就送出</td><td>提示缺少的資料，留在輸入畫面</td><td></td></tr><tr><td>人數減到 0／加到上限</td><td>停在邊界，不會變負數或超過</td><td></td></tr><tr><td>打字輸入 abc、3.5、空白</td><td>提示格式錯誤，原值不變</td><td></td></tr><tr><td>剛好在規則邊界（9 人、10 人）</td><td>結果與手算相同</td><td></td></tr><tr><td>結果頁 → 再輸入一筆</td><td>輸入清空、紀錄保留</td><td></td></tr><tr><td>結語 → 重新開始</td><td>所有紀錄清空</td><td></td></tr><tr><td>方向鍵在非輸入畫面按</td><td>不改資料</td><td></td></tr><tr><td>切畫面來回</td><td>沒有殘留按鈕與文字</td><td></td></tr></tbody></table></div></section>
+<section id="doc" class="panel"><h2>程式說明文件（.odt）大綱：對準評分項目</h2><div class="table-wrap"><table><thead><tr><th>評分項目</th><th>要寫什麼</th></tr></thead><tbody><tr><td>問題描述與需求 5%</td><td>情境、使用者、要解決的問題；需求拆成條列（可直接用讀題拆解表）</td></tr><tr><td>資料結構與設計 5%</td><td>變數表、清單表（平行清單的意義）、廣播表</td></tr><tr><td>程式設計與流程 5%</td><td>畫面流程圖；檢查與計算的規則順序；測試結果</td></tr></tbody></table></div></section>
+<section id="past" class="panel"><h2>歷屆國中題型（練習用）</h2><div class="table-wrap"><table><thead><tr><th>年度</th><th>題目</th><th>練習重點</th></tr></thead><tbody><tr><td>115 全國</td><td>遊園列車</td><td>人數輸入、座位資料、優先順序、分配結果</td></tr><tr><td>114 全國</td><td>智慧停車場</td><td>車位狀態、進出場、計時計費</td></tr><tr><td>115 臺北市初賽</td><td>防詐訊息分流系統（AI 智慧生活組）</td><td>依辨識結果分類並統計</td></tr></tbody></table></div><p class="muted">題目全文請見<a href="https://proj.moe.edu.tw/cat/News_Content.aspx?n=2108&s=19858">115 年題目</a>、<a href="https://proj.moe.edu.tw/cat/News_Content.aspx?n=2108&s=18118">114 年題目</a>。練習方式：用範本在 60 分鐘內做出縮小版，再擴充。</p></section>
+<section class="panel sources"><h2>資料來源</h2><ul><li><a href="https://proj.moe.edu.tw/cat/News_Content.aspx?n=2108&s=24497">116 年評分規準與程式說明文件格式 ↗</a></li><li><a href="https://proj.moe.edu.tw/cat/News_Content.aspx?n=2108&s=24386">116 年度實施計畫 ↗</a></li><li><a href="https://scratch.ntpc.edu.tw/">新北市 Scratch 競賽網 ↗</a></li></ul></section></main><footer>從讀題、實作到驗證，累積能說明的作品。<a href="https://github.com/taksito/chjs-it-adv">GitHub 教材庫 ↗</a></footer><script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.7.2/build/scratchblocks.min.js"></script><script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.7.2/build/translations-all.js"></script><script src="sop.js"></script></body></html>

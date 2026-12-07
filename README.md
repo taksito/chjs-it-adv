@@ -16,6 +16,8 @@
 - [智慧 AI](scratch-smart-ai.html)：圖卡辨識、審核、移除後記錄與統計架構；九張教學圖卡可展開、投影、下載與列印。
 - [智慧 AI 基礎範例與操作教學](scratch-smart-ai-example.html)：四個製作里程碑、手動標籤模擬、角色／變數／廣播與逐段文字積木。模擬器不讀攝影機，文字積木非可匯入 .sb3。
 - [生活 AI](scratch-life-ai.html)：介面操作、資料輸入、規則處理、結果與結語架構。
+- [智慧 AI 比賽 SOP](scratch-smart-ai-sop.html)：可匯入的 `templates/smart-ai-template.sb3`、120 分鐘兩人分工、判斷審核狀態表、完整積木圖、反例測試、說明文件大綱。
+- [生活 AI 比賽 SOP](scratch-life-ai-sop.html)：可匯入的 `templates/life-ai-template.sb3`、讀題拆解表、三種輸入寫法、測試清單。
 - [BDesigner 製作](bdesigner.html)：既有題庫、概念分類、實作流程與學習紀錄入口。
 - [學生繳交與教師總覽介面預覽](apps-script/Index.html)（虛構範例，正式登入與寫入尚未部署）
 - [題目總表](題目總表.md)
@@ -67,3 +69,11 @@ Scratch 流程採「同類別連續五次 → 凍結預覽 → 可重新辨識 �
 [bDesigner下載入口](https://bdesigner1.webnode.tw/檔案下載/)與[資訊競賽模擬平台](https://bdesigner.star-kids.info/blockly2/index.php)，整理日期2026-11-09。來源分類標示114年，首頁標題115年與選項不同，保留原始分類供追溯。
 
 原始題目及圖片的權利歸原作者與相關主辦單位；本專案的分類與教材編寫另行管理，不替原始題目設定授權。
+
+## Scratch 標準範本（.sb3）
+
+`node build-sb3.cjs && node build-sop.cjs` 會重新產生兩個可匯入的範本、`templates/blocks.json` 與兩個 SOP 頁面。範本以 `tools/sb3lib.cjs`（無外部套件）從程式描述產生，SOP 頁面的積木圖也來自同一份描述，兩者不會不一致。`tests/sb3-templates.test.cjs` 檢查檔案結構；兩個範本也已在 Scratch 引擎（TurboWarp）實際載入並操作驗證。
+
+- 智慧 AI：0＝空白；同編號連續 5 次 → 預覽（可重新辨識）→ 回到 0 並穩定 3 次才記錄。模擬按鍵 0–3，比賽時在「讀取辨識標籤」放入 ML2Scratch 的 label。
+- 生活 AI：介面（按鈕、方向鍵、AI）只廣播，舞台集中檢查與計算；範例規則為票種 × 人數、滿 10 人 9 折。
+- 兩組共用畫面切換：設定「下一畫面」→ 廣播「切換畫面」→ 先「清除畫面」並等待 → 換背景 → 「進入畫面」。

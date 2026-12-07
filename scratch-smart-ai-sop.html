@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智慧 AI 比賽 SOP｜資訊競賽學習空間</title><link rel="stylesheet" href="teaching.css"><link rel="stylesheet" href="sop.css"></head><body class="scratch"><a class="skip" href="#main">跳至主要內容</a><header><a class="brand" href="index.html"><span class="brand-mark">⌘</span> 資訊競賽學習空間</a><nav aria-label="主要導覽"><a href="index.html">課程首頁</a><a href="scratch.html" aria-current="page">Scratch 競賽</a><a href="bdesigner.html">BDesigner 製作</a></nav></header><main id="main">
+<nav class="group-nav" aria-label="Scratch 組別導覽"><a href="scratch-smart-ai.html">← 返回智慧 AI 架構</a><a href="scratch-smart-ai-sop.html" aria-current="page">智慧 AI SOP</a><a href="scratch-life-ai-sop.html">生活 AI SOP</a></nav>
+<section class="hero compact"><p class="eyebrow">國中 AI 智慧生活組 · 比賽 SOP</p><h1>2 小時，先把骨架跑通。</h1><p class="lead">打開範本 → 改圖卡資料 → 用按鍵模擬測完流程 → 接上 ML2Scratch → 補題目功能 → 交件。</p></section>
+<nav class="lesson-index" aria-label="本頁目錄"><a href="#official">1. 官方規定重點</a><a href="#template">2. 下載範本</a><a href="#timeline">3. 120 分鐘 SOP</a><a href="#contract">4. 兩人約定表</a><a href="#logic">5. 判斷審核邏輯</a><a href="#blocks">6. 完整積木</a><a href="#ai">7. 接上 ML2Scratch</a><a href="#switch">8. 畫面切換</a><a href="#test">9. 反例測試</a><a href="#doc">10. 說明文件</a><a href="#lessons">11. 訓練節次</a></nav>
+<section id="official" class="panel"><h2>官方規定重點（116 年度）</h2><div class="table-wrap"><table><thead><tr><th>項目</th><th>內容</th></tr></thead><tbody><tr><td>隊伍</td><td>每隊 2 名學生＋1 名指導老師；學生只能報 1 隊、不得跨組</td></tr><tr><td>繳交</td><td>作品 <code>.sb3</code>＋程式說明文件 <code>.odt</code>＋<b>ML2Scratch 模型訓練檔 <code>.json</code></b>（本組獨有）</td></tr><tr><td>AI 模組</td><td>ML2Scratch、Facemesh2Scratch、Handpose2Scratch（各組必用模組依題目公告）；另可用音樂、畫筆</td></tr><tr><td>圖卡</td><td>A4 橫式；左右各 3 cm 手持區；中央約 148×105 mm 辨識區＋粗黑框；霧面紙；鏡頭距離約 30–50 cm</td></tr><tr><td>評分</td><td>說明文件 15%（任務規劃 5%、AI 應用流程規劃 10%）＋作品 85%（<b>模型及系統穩定度 30%</b>、應用完整性與創意 40%、辨識與互動體驗 15%）</td></tr><tr><td>題目</td><td>比賽當天現場公布；範圍含各領域、議題、生活與 AI</td></tr></tbody></table></div><p class="muted">官方資料依 116 年度全國貓咪盃公告整理（2026-12 查閱）；每年規則與題目會變，比賽前請再核對<a href="https://proj.moe.edu.tw/cat/">全國官網</a>與<a href="https://scratch.ntpc.edu.tw/">新北市競賽網</a>。本頁範本與流程是課堂訓練架構，不是官方命題。</p></section>
+<section id="template" class="panel download"><div><p class="eyebrow">標準範本 · 可直接匯入</p><h2>智慧 AI 組標準範本</h2><p>下載後用 Scratch（含貓咪盃 Scratch3-AI 1.7.0）「檔案 → 從你的電腦挑選」開啟；不用攝影機就能先用按鍵／滑鼠把流程跑通。</p></div><div class="download-actions"><a class="button" href="templates/smart-ai-template.sb3" download>下載 .sb3 範本 ↓</a><a class="button ghost" href="https://turbowarp.org/editor?project_url=https://raw.githubusercontent.com/taksito/chjs-it-adv/main/templates/smart-ai-template.sb3" target="_blank" rel="noopener">在 TurboWarp 線上開啟 ↗</a></div></section>
+<section class="panel"><h2>範本已經做好的事</h2><ol class="architecture-flow"><li><b>開始</b><span>說明＋開始按鈕</span></li><li><b>辨識</b><span>同編號 5 次 → 預覽</span></li><li><b>審核</b><span>錯了按重新辨識</span></li><li><b>移除才記錄</b><span>回到 0 穩定 3 次</span></li><li><b>統計／結語</b><span>長條圖、折線圖、摘要</span></li></ol>
+<ul><li>模擬操作：辨識畫面按鍵盤 <kbd>1</kbd>–<kbd>3</kbd>＝拿起圖卡，<kbd>0</kbd>＝移開。左下角顯示 目前標籤／連續次數／狀態／輪次，交件前可在變數區取消勾選。</li><li>「重新辨識」只在預覽時出現；「下一輪」讓折線圖有資料；「看統計」在辨識途中會要求先完成目前這張。</li><li>已用 Scratch 引擎實測：預覽→重新辨識不存、移除才存一筆、持續空白不重複存、第二輪資料正確進折線圖。</li></ul></section>
+<section id="timeline" class="panel"><h2>120 分鐘 SOP（A＝圖卡資料與模型，B＝判斷審核與紀錄）</h2><div class="table-wrap"><table><thead><tr><th>時間</th><th>學生 A｜JSON 圖卡資料</th><th>學生 B｜判斷審核</th><th>一起檢查</th></tr></thead><tbody><tr><td>0–10</td><td>讀題，列出類別編號表：<b>0＝空白</b>、1..N＝圖卡</td><td>讀題，圈出題目要的判斷、統計、結語</td><td>填好「約定表」：編號、名稱、畫面、圖表要比較什麼</td></tr><tr><td>10–35</td><td>ML2Scratch 依序收集每類樣本（含空白 0），多角度、30–50 cm、不同光線；訓練後逐張測試</td><td>開範本，改「圖卡名稱」清單、背景文字；用按鍵模擬跑完 5 次／重辨／移除</td><td>35 分：B 的流程用按鍵可完整走到結語</td></tr><tr><td>35–50</td><td>下載模型 <code>.json</code>（存兩份）；把容易混淆的類別補樣本</td><td>在「讀取辨識標籤」放入 <code>設定 目前標籤 為 (label)</code>，刪掉模擬按鍵</td><td><b>整合點</b>：真的拿卡測 10 次，調「取樣間隔」「空白門檻」</td></tr><tr><td>50–80</td><td>開始畫面、操作說明、結語建議文字、介面美化</td><td>依題目加功能：分類規則、提示、得分或警示；檢查圖表</td><td>每 15 分鐘存檔一次（另存新檔加版本號）</td></tr><tr><td>80–95</td><td>創意加分：音效、動畫回饋、說明更清楚</td><td>反例測試表全部跑一遍並修正</td><td>交換操作，對方當評審挑錯</td></tr><tr><td>95–110</td><td>說明文件：任務規劃、AI 流程（類別、樣本、門檻）</td><td>說明文件：變數、廣播、自訂積木表</td><td>截圖放進文件</td></tr><tr><td>110–120</td><td>重開 Scratch → 載入 .sb3＋.json 再測一次</td><td>確認檔名、三個檔案都在</td><td><b>停止新增功能</b>，只修錯</td></tr></tbody></table></div></section>
+<section id="contract" class="panel"><h2>兩人約定表：先講好名稱，最後才接得起來</h2><div class="intro-grid">
+<div><h3>類別編號表（A 負責，B 照用）</h3><div class="table-wrap"><table><thead><tr><th>編號</th><th>模型類別</th><th>圖卡名稱（清單第幾項）</th></tr></thead><tbody><tr><td>0</td><td>空白背景</td><td>不記錄</td></tr><tr><td>1</td><td>類別 1</td><td>圖卡名稱 第 1 項</td></tr><tr><td>2</td><td>類別 2</td><td>圖卡名稱 第 2 項</td></tr><tr><td>…</td><td>…</td><td>…</td></tr></tbody></table></div><p class="muted">圖卡背面寫編號，模型類別、清單順序、統計順序都用同一個編號。</p></div>
+<div><h3>範本裡的名稱（不要改名）</h3><p><b>廣播</b><div class="chips"><code>重新開始</code><code>切換畫面</code><code>清除畫面</code><code>進入畫面</code><code>顯示預覽</code><code>已記錄</code></div></p><p><b>變數</b><div class="chips"><code>畫面</code><code>下一畫面</code><code>目前標籤</code><code>候選編號</code><code>連續次數</code><code>狀態</code><code>待存編號</code><code>空白次數</code><code>輪次</code><code>需要次數</code><code>空白門檻</code><code>取樣間隔</code><code>i</code><code>最大值</code><code>單位高度</code><code>x座標</code><code>總筆數</code><code>最多編號</code><code>圖例</code></div></p><p><b>清單</b><div class="chips"><code>圖卡名稱</code><code>統計數量</code><code>每輪數量</code><code>紀錄編號</code><code>紀錄輪次</code></div></p></div></div>
+<div class="table-wrap"><table><thead><tr><th>資料</th><th>誰寫入</th><th>意義</th></tr></thead><tbody><tr><td>目前標籤</td><td>讀取辨識標籤（A 的模型）</td><td>鏡頭現在看到的編號，0＝空白</td></tr><tr><td>候選編號／連續次數</td><td>判斷審核</td><td>正在累計哪一張、連續幾次</td></tr><tr><td>狀態</td><td>判斷審核、重新辨識</td><td>等待 → 辨識中 → 預覽 → 等待</td></tr><tr><td>待存編號</td><td>判斷審核</td><td>預覽時凍結的結果；記錄後清為 0</td></tr><tr><td>紀錄編號／紀錄輪次</td><td><b>只有「記錄一筆」</b></td><td>正式資料，一筆一列，兩清單長度一定相同</td></tr><tr><td>統計數量／每輪數量</td><td>記錄一筆</td><td>長條圖、折線圖直接讀這兩個清單</td></tr></tbody></table></div></section>
+<section id="logic" class="panel"><h2>判斷審核邏輯：讀五次 → 預覽 → 移除才記錄</h2><div class="table-wrap"><table><thead><tr><th>狀態</th><th>讀到 0（空白）</th><th>讀到同一編號</th><th>讀到別的編號</th><th>按重新辨識</th></tr></thead><tbody><tr><td>等待</td><td>維持等待</td><td>—</td><td>候選＝它，次數＝1 → 辨識中</td><td>—</td></tr><tr><td>辨識中</td><td>次數歸零 → 等待（不足 5 次不記錄）</td><td>次數＋1；到 5 → <b>預覽</b></td><td>換候選，次數重算＝1</td><td>—</td></tr><tr><td>預覽</td><td>空白次數＋1；到門檻 → <b>記錄一筆</b> → 等待</td><td>空白次數歸零（還拿著）</td><td>提示「請先移開圖卡」，不記錄</td><td><b>作廢</b>，回到等待重新累計</td></tr></tbody></table></div><p class="muted">「五次」是定時讀目前標籤五次（範本每 0.3 秒一次）。ML2Scratch 分類有自己的更新頻率，取樣間隔太短會讀到同一個舊結果，比賽現場要實測調整。</p></section>
+<section id="blocks"><div class="section-heading"><div><p class="eyebrow">與 .sb3 範本同一份來源產生</p><h2>完整積木（點開各角色）</h2></div></div>
+<details class="sprite-blocks" open><summary><b>辨識核心</b><span>學生 B 主力：主迴圈、判斷審核、記錄一筆、更新提示</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v] // 只在辨識畫面跑主迴圈；離開畫面時迴圈自動結束
+if &lt;(畫面) = [辨識]&gt; then
+go to x: (-170) y: (135)
+show
+set [狀態 v] to [等待]
+set [候選編號 v] to [0]
+set [連續次數 v] to [0]
+set [待存編號 v] to [0]
+set [空白次數 v] to [0]
+repeat until &lt;not &lt;(畫面) = [辨識]&gt;&gt;
+讀取辨識標籤 :: custom
+判斷審核 :: custom
+更新提示 :: custom
+wait (取樣間隔) seconds
+end
+end</pre><pre class="blocks">define 讀取辨識標籤 // 【比賽時改這裡】放入：設定 目前標籤 為 (label)（ML2Scratch）。若模型的空白類別不是 0，在這裡轉成 0。模擬時由舞台按鍵 0–3 設定。</pre><pre class="blocks">define 判斷審核 // 學生 B 的核心：等待/辨識中 → 同一編號連續 5 次 → 預覽；預覽時回到 0 並穩定（空白門檻）才記錄
+if &lt;(狀態) = [預覽]&gt; then
+if &lt;(目前標籤) = [0]&gt; then
+change [空白次數 v] by (1)
+if &lt;not &lt;(空白次數) &lt; (空白門檻)&gt;&gt; then
+記錄一筆 :: custom
+end
+else
+set [空白次數 v] to [0]
+end
+else
+if &lt;(目前標籤) = [0]&gt; then
+set [連續次數 v] to [0]
+set [候選編號 v] to [0]
+set [狀態 v] to [等待]
+else
+if &lt;(目前標籤) = (候選編號)&gt; then
+change [連續次數 v] by (1)
+else
+set [候選編號 v] to (目前標籤)
+set [連續次數 v] to [1]
+set [狀態 v] to [辨識中]
+end
+if &lt;not &lt;(連續次數) &lt; (需要次數)&gt;&gt; then
+set [待存編號 v] to (候選編號)
+set [狀態 v] to [預覽]
+set [空白次數 v] to [0]
+broadcast [顯示預覽 v]
+end
+end
+end</pre><pre class="blocks">define 記錄一筆 // 唯一寫入正式紀錄的地方
+add (待存編號) to [紀錄編號 v]
+add (輪次) to [紀錄輪次 v]
+replace item (待存編號) of [統計數量 v] with ((item (待存編號) of [統計數量 v]) + (1))
+replace item (輪次) of [每輪數量 v] with ((item (輪次) of [每輪數量 v]) + (1))
+broadcast [已記錄 v]
+set [狀態 v] to [等待]
+set [候選編號 v] to [0]
+set [連續次數 v] to [0]
+set [待存編號 v] to [0]</pre><pre class="blocks">define 更新提示
+if &lt;(狀態) = [等待]&gt; then
+say [請把圖卡放到鏡頭前]
+end
+if &lt;(狀態) = [辨識中]&gt; then
+say (join (join (join (join (join [辨識中：] (item (候選編號) of [圖卡名稱 v])) [ ]) (連續次數)) [/]) (需要次數))
+end
+if &lt;(狀態) = [預覽]&gt; then
+if &lt;&lt;not &lt;(目前標籤) = [0]&gt;&gt; and &lt;not &lt;(目前標籤) = (待存編號)&gt;&gt;&gt; then
+say [換了另一張卡？請先移開圖卡]
+else
+say (join (join [結果：] (item (待存編號) of [圖卡名稱 v])) [。正確就移開圖卡；錯了按重新辨識])
+end
+end</pre></div></details><details class="sprite-blocks"><summary><b>舞台</b><span>初始化資料、切換畫面、清除畫面、模擬按鍵 0–3</span></summary><div class="script-grid"><pre class="blocks">when flag clicked // 綠旗只做一件事：廣播重新開始
+broadcast [重新開始 v]</pre><pre class="blocks">when I receive [重新開始 v]
+初始化資料 :: custom
+set [下一畫面 v] to [開始]
+broadcast [切換畫面 v]</pre><pre class="blocks">define 初始化資料
+set [目前標籤 v] to [0]
+set [狀態 v] to [等待]
+set [輪次 v] to [1]
+delete all of [紀錄編號 v]
+delete all of [紀錄輪次 v]
+delete all of [統計數量 v]
+delete all of [每輪數量 v]
+repeat (length of [圖卡名稱 v])
+add [0] to [統計數量 v]
+end
+add [0] to [每輪數量 v]</pre><pre class="blocks">when I receive [切換畫面 v] // 畫面切換的唯一入口：任何角色要換頁，只要設定「下一畫面」再廣播「切換畫面」
+broadcast [清除畫面 v] and wait
+switch backdrop to (下一畫面)
+set [畫面 v] to (下一畫面)
+broadcast [進入畫面 v]</pre><pre class="blocks">when I receive [清除畫面 v]
+erase all // 清掉畫筆畫的圖表；資料清單不在這裡清</pre><pre class="blocks">when [0 v] key pressed // 【模擬】0 = 空白（移開圖卡）。接上 ML2Scratch 後刪除這四段按鍵程式
+set [目前標籤 v] to [0]</pre><pre class="blocks">when [1 v] key pressed
+set [目前標籤 v] to [1]</pre><pre class="blocks">when [2 v] key pressed
+set [目前標籤 v] to [2]</pre><pre class="blocks">when [3 v] key pressed
+set [目前標籤 v] to [3]</pre></div></details><details class="sprite-blocks"><summary><b>重新辨識</b><span>只在預覽時出現的更正按鈕</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [__不自動顯示__]&gt; then
+go to x: (150) y: (-60)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+set [待存編號 v] to [0]
+set [候選編號 v] to [0]
+set [連續次數 v] to [0]
+set [空白次數 v] to [0]
+set [狀態 v] to [等待]
+hide</pre><pre class="blocks">when I receive [顯示預覽 v] // 只有在預覽時出現：這就是「錯了可以更正」的時機
+if &lt;(畫面) = [辨識]&gt; then
+go to x: (150) y: (-60)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when I receive [已記錄 v]
+hide</pre></div></details><details class="sprite-blocks"><summary><b>圖表</b><span>畫筆畫長條圖＋折線圖（不刷新執行）</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [統計]&gt; then
+畫長條圖 :: custom
+畫折線圖 :: custom
+go to x: (-200) y: (125)
+show
+say (圖例)
+end</pre><pre class="blocks">define 畫長條圖
+set [最大值 v] to [1]
+set [i v] to [1]
+repeat (length of [統計數量 v])
+if &lt;(item (i) of [統計數量 v]) &gt; (最大值)&gt; then
+set [最大值 v] to (item (i) of [統計數量 v])
+end
+change [i v] by (1)
+end
+set [單位高度 v] to ((130) / (最大值))
+set pen size to (2)
+set pen color to [#333333]
+go to x: (-220) y: (-60)
+pen down
+go to x: (-20) y: (-60)
+pen up
+go to x: (-220) y: (-60)
+pen down
+go to x: (-220) y: (75)
+pen up
+set pen size to (22)
+set pen color to [#4c97ff]
+set [i v] to [1]
+set [圖例 v] to [長條]
+repeat (length of [統計數量 v])
+set [x座標 v] to ((-220) + ((i) * ((200) / ((length of [統計數量 v]) + (1)))))
+go to x: (x座標) y: (-60)
+pen down
+go to x: (x座標) y: ((-60) + ((item (i) of [統計數量 v]) * (單位高度)))
+pen up
+set [圖例 v] to (join (圖例) (join [ ] (join (item (i) of [圖卡名稱 v]) (item (i) of [統計數量 v]))))
+change [i v] by (1)
+end</pre><pre class="blocks">define 畫折線圖
+set [最大值 v] to [1]
+set [i v] to [1]
+repeat (length of [每輪數量 v])
+if &lt;(item (i) of [每輪數量 v]) &gt; (最大值)&gt; then
+set [最大值 v] to (item (i) of [每輪數量 v])
+end
+change [i v] by (1)
+end
+set [單位高度 v] to ((130) / (最大值))
+set pen size to (2)
+set pen color to [#333333]
+go to x: (20) y: (-60)
+pen down
+go to x: (220) y: (-60)
+pen up
+go to x: (20) y: (-60)
+pen down
+go to x: (20) y: (75)
+pen up
+set pen size to (4)
+set pen color to [#ff8c1a]
+set [i v] to [1]
+set [圖例 v] to (join (圖例) [｜每輪])
+repeat (length of [每輪數量 v])
+go to x: ((20) + ((i) * ((200) / ((length of [每輪數量 v]) + (1))))) y: ((-60) + ((item (i) of [每輪數量 v]) * (單位高度)))
+pen down
+set [圖例 v] to (join (圖例) (join [ ] (item (i) of [每輪數量 v])))
+change [i v] by (1)
+end
+pen up
+set pen size to (12)
+set [i v] to [1]
+repeat (length of [每輪數量 v])
+go to x: ((20) + ((i) * ((200) / ((length of [每輪數量 v]) + (1))))) y: ((-60) + ((item (i) of [每輪數量 v]) * (單位高度)))
+pen down
+pen up
+change [i v] by (1)
+end</pre></div></details><details class="sprite-blocks"><summary><b>結語</b><span>依實際紀錄產生摘要</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [結語]&gt; then
+go to x: (-170) y: (40)
+show
+產生結語 :: custom
+end</pre><pre class="blocks">define 產生結語 // 結語要依「實際紀錄」產生，不要寫死文字
+set [總筆數 v] to (length of [紀錄編號 v])
+set [最多編號 v] to [1]
+set [i v] to [1]
+repeat (length of [統計數量 v])
+if &lt;(item (i) of [統計數量 v]) &gt; (item (最多編號) of [統計數量 v])&gt; then
+set [最多編號 v] to (i)
+end
+change [i v] by (1)
+end
+if &lt;(總筆數) = [0]&gt; then
+say [這次還沒有任何紀錄，按重新開始再試一次。]
+else
+say (join (join (join (join (join (join [本次共記錄 ] (總筆數)) [ 筆，最多的是 ]) (item (最多編號) of [圖卡名稱 v])) [（]) (item (最多編號) of [統計數量 v])) [ 筆）。建議：（依題目寫出行動建議）])
+end</pre></div></details><details class="sprite-blocks"><summary><b>開始按鈕</b><span>標準按鈕寫法：清除隱藏、進入畫面時判斷顯示</span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [開始]&gt; then
+go to x: (0) y: (-120)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+set [下一畫面 v] to [辨識]
+broadcast [切換畫面 v]</pre></div></details><details class="sprite-blocks"><summary><b>下一輪</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [辨識]&gt; then
+go to x: (-150) y: (-140)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+if &lt;(狀態) = [等待]&gt; then
+change [輪次 v] by (1)
+add [0] to [每輪數量 v]
+say (join (join [第 ] (輪次)) [ 輪開始]) for (1) seconds
+else
+say [請先完成目前這張圖卡] for (1) seconds
+end</pre></div></details><details class="sprite-blocks"><summary><b>看統計</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [辨識]&gt; then
+go to x: (150) y: (-140)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+if &lt;(狀態) = [等待]&gt; then
+set [下一畫面 v] to [統計]
+broadcast [切換畫面 v]
+else
+say [請先完成目前這張圖卡] for (1) seconds
+end</pre></div></details><details class="sprite-blocks"><summary><b>訊息</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [已記錄 v]
+go to x: (-40) y: (-120)
+show
+say (join [已記錄：] (item (item (length of [紀錄編號 v]) of [紀錄編號 v]) of [圖卡名稱 v])) for (1.5) seconds
+hide</pre></div></details><details class="sprite-blocks"><summary><b>繼續辨識</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [統計]&gt; then
+go to x: (-110) y: (-150)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+set [下一畫面 v] to [辨識]
+broadcast [切換畫面 v]</pre></div></details><details class="sprite-blocks"><summary><b>看結語</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [統計]&gt; then
+go to x: (110) y: (-150)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+set [下一畫面 v] to [結語]
+broadcast [切換畫面 v]</pre></div></details><details class="sprite-blocks"><summary><b>重新開始</b><span></span></summary><div class="script-grid"><pre class="blocks">when I receive [清除畫面 v]
+hide</pre><pre class="blocks">when I receive [進入畫面 v]
+if &lt;(畫面) = [結語]&gt; then
+go to x: (0) y: (-140)
+show
+go to [front v] layer
+end</pre><pre class="blocks">when this sprite clicked
+broadcast [重新開始 v]</pre></div></details></section>
+<section id="ai" class="panel"><h2>接上 ML2Scratch（A 與 B 的交接點）</h2><ol><li>比賽版 Scratch3-AI 開啟範本 → 左下「擴充功能」加入 <b>ML2Scratch</b>，開啟視訊。</li><li>依編號表訓練：空白背景與每張圖卡分別按對應的訓練按鈕，每類樣本數量相近（建議 20 張以上，含不同角度與距離）。</li><li>測試每張卡都能穩定得到正確 label 後，<b>下載模型 .json</b>（這是要交的模型訓練檔），立刻存一份備份。</li><li>到「辨識核心」的 <code>定義 讀取辨識標籤</code>，放入 <code>設定 目前標籤 為 (label)</code>。若模型把空白訓練成別的編號（例如 10），在這裡加「如果 label = 10 就設 0」。</li><li>刪除舞台上 0–3 的模擬按鍵程式，再用真卡跑反例測試。下次開啟時，先載入 .sb3 再上傳 .json 模型。</li></ol></section>
+<section id="switch" class="panel"><h2>畫面切換規則（兩組共用）</h2><p class="scene-flow">設定「下一畫面」→ 廣播「切換畫面」→ 舞台：<b>廣播「清除畫面」並等待</b> → 換背景 → 設定「畫面」→ 廣播「進入畫面」</p><ul><li>每個角色都有兩段固定程式：收到「清除畫面」就隱藏；收到「進入畫面」時，<b>如果 畫面 = 自己的畫面</b>才顯示。</li><li>畫筆圖表由舞台在「清除畫面」時清掉；<b>資料清單不在這裡清</b>，只有「重新開始」才重設。</li><li>迴圈用「重複直到 畫面 ≠ 本畫面」，離開畫面後自動結束，不會有舊按鈕或舊迴圈殘留。</li><li>新增畫面只要三步：舞台新增背景（名稱＝畫面名稱）→ 複製一個按鈕角色 → 改「如果 畫面 = …」與按下後的「下一畫面」。</li></ul></section>
+<section id="test" class="panel"><h2>反例測試清單（穩定度 30% 的分數在這裡）</h2><div class="table-wrap"><table><thead><tr><th>操作</th><th>預期結果</th><th>✓</th></tr></thead><tbody><tr><td>拿卡不到 5 次就移開</td><td>不記錄</td><td></td></tr><tr><td>拿卡 1 → 1 → 2 → 2…</td><td>次數重算，只有連續同編號才預覽</td><td></td></tr><tr><td>預覽時按重新辨識</td><td>舊結果作廢，不記錄</td><td></td></tr><tr><td>預覽後移開圖卡</td><td>只記錄 1 筆</td><td></td></tr><tr><td>移開後一直保持空白</td><td>不會再多記錄</td><td></td></tr><tr><td>預覽時直接換另一張卡</td><td>提示先移開，不記錄</td><td></td></tr><tr><td>同一張卡再放一次</td><td>重新累計 5 次，可記第二筆</td><td></td></tr><tr><td>0 筆就看統計／結語</td><td>圖表與結語不出錯</td><td></td></tr><tr><td>切畫面來回三次</td><td>沒有殘留按鈕、圖形或重複迴圈</td><td></td></tr><tr><td>重開 Scratch，載入 .sb3＋.json</td><td>一切照常</td><td></td></tr></tbody></table></div></section>
+<section id="doc" class="panel"><h2>程式說明文件（.odt）大綱：對準評分項目</h2><div class="intro-grid"><div><h3>任務規劃（5%）</h3><ul><li>生活情境與要解決的問題（一句話）</li><li>使用者操作步驟（3–5 步）</li><li>關鍵變數、清單、廣播、自訂積木表（可從上方約定表複製）</li><li>兩人分工</li></ul></div><div><h3>AI 應用流程規劃（10%）</h3><ul><li>使用的 AI 模組（ML2Scratch）與類別編號表</li><li>樣本蒐集方式：每類數量、角度、距離、光線</li><li>判斷門檻：連續 5 次、空白門檻、取樣間隔，以及為什麼</li><li>流程圖：辨識 → 審核 → 移除記錄 → 統計 → 結語</li><li>測試結果與誤判改善</li></ul></div></div></section>
+<section id="lessons" class="panel"><h2>訓練節次建議（每節 45 分鐘）</h2><div class="table-wrap"><table><thead><tr><th>節</th><th>主題</th><th>產出</th></tr></thead><tbody><tr><td>1</td><td>讀範本：畫面切換、按鈕兩段固定程式</td><td>新增一個畫面不出錯</td></tr><tr><td>2</td><td>狀態機：等待／辨識中／預覽，用按鍵模擬</td><td>畫出狀態表，跑通 5 次</td></tr><tr><td>3</td><td>ML2Scratch 樣本、訓練、匯出／重載 JSON</td><td>一份可重載的模型</td></tr><tr><td>4</td><td>清單與統計，畫筆長條圖、折線圖</td><td>自己改圖表顏色、刻度</td></tr><tr><td>5</td><td>結語依資料產生、提示文字、互動回饋</td><td>結語不寫死</td></tr><tr><td>6</td><td>歷屆題目改編練習（限時 60 分）</td><td>完成一個縮小版作品</td></tr><tr><td>7</td><td>說明文件與口頭報告</td><td>一份 .odt</td></tr><tr><td>8</td><td>全真模擬 120 分鐘＋互評</td><td>三個交件檔</td></tr></tbody></table></div></section>
+<section class="panel sources"><h2>資料來源</h2><ul><li><a href="https://proj.moe.edu.tw/cat/News_Content.aspx?n=2108&s=24497">116 年創作工具、評分規準、程式說明文件格式、卡片規格 ↗</a></li><li><a href="https://proj.moe.edu.tw/cat/News_Content.aspx?n=2108&s=24386">116 年度實施計畫 ↗</a></li><li><a href="https://proj.moe.edu.tw/cat/News_Content.aspx?n=2108&s=24379">貓咪盃競賽軟體 Scratch3-AI 1.7.0 版 ↗</a></li><li><a href="https://scratch.ntpc.edu.tw/">新北市 Scratch 競賽網（初賽題目、作品分享、評分規準資料夾）↗</a></li><li><a href="https://proj.moe.edu.tw/cat/cl.aspx?n=2135">全國歷年成果 ↗</a></li></ul></section></main><footer>從讀題、實作到驗證，累積能說明的作品。<a href="https://github.com/taksito/chjs-it-adv">GitHub 教材庫 ↗</a></footer><script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.7.2/build/scratchblocks.min.js"></script><script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.7.2/build/translations-all.js"></script><script src="sop.js"></script></body></html>

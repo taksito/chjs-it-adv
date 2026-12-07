@@ -257,10 +257,10 @@ const life = {
   sprites: [
     button('開始按鈕', '開始', '#4c97ff', '開始', 0, -120, goTo('輸入')),
     {
-      name: '資訊面板', costumes: [['點', S.dotSvg()]], x: -180, y: 60,
+      name: '資訊面板', costumes: [['點', S.dotSvg()]], x: -210, y: 10,
       scripts: [
         [whenReceive('清除畫面'), hide()],
-        [whenReceive('進入畫面'), ifThen(not(eq(V('畫面'), '開始')), [gotoXY(-200, 40), show()]), broadcast('更新面板')],
+        [whenReceive('進入畫面'), ifThen(not(eq(V('畫面'), '開始')), [gotoXY(-210, 10), show()]), broadcast('更新面板')],
         [whenReceive('更新面板'),
           ifThen(eq(V('畫面'), '輸入'), [say(join('名稱：', V('名稱'), '　票種：', item(V('選項序號'), '選項'), '　人數：', V('人數'), '　', V('錯誤訊息')))]),
           ifThen(eq(V('畫面'), '結果'), [say(V('結果'))]),
@@ -292,7 +292,7 @@ const life = {
 const out = {};
 for (const [key, spec, file] of [['smart', smart, 'templates/smart-ai-template.sb3'], ['life', life, 'templates/life-ai-template.sb3']]) {
   const { project, sbText } = S.writeSb3(file, spec);
-  out[key] = sbText;
+  out[key] = { sprites: sbText, variables: Object.keys(spec.variables), lists: Object.keys(spec.lists), broadcasts: Object.values(project.targets[0].broadcasts) };
   fs.writeFileSync('/tmp/' + file.split('/').pop().replace('.sb3', '.project.json'), JSON.stringify(project, null, 1));
   const count = project.targets.reduce((a, t) => a + Object.keys(t.blocks).length, 0);
   console.log(`${file}: ${project.targets.length - 1} sprites, ${count} blocks`);

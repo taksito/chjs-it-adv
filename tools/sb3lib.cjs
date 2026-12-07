@@ -179,7 +179,7 @@ function buildProject(spec) {
       y += 60 + countBlocks(script.kind === 'define' ? script.body : script) * 52;
     }
     // scratchblocks text
-    sbText[t.name] = (t.scripts || []).map(s => toScratchblocks(s));
+    sbText[isStage ? 'Stage' : t.name] = (t.scripts || []).map(s => toScratchblocks(s));
     const target = {
       isStage, name: isStage ? 'Stage' : t.name,
       variables: isStage ? stageVars : localVars, lists: isStage ? stageLists : {}, broadcasts: {},
