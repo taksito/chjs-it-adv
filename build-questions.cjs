@@ -129,10 +129,12 @@ const html = `<!doctype html>
 </ul></section>
 <div class="filter" role="group" aria-label="篩選組別"><button type="button" data-f="all" aria-pressed="true">全部</button><button type="button" data-f="smart" aria-pressed="false">AI 智慧生活組</button><button type="button" data-f="life" aria-pressed="false">生活 AI 互動組</button></div>
 <section class="q-grid" aria-label="題目列表">${questions.map(card).join('')}</section>
-<section class="panel"><h2>還沒整理進來、可以自己去看的題目</h2>${'<div class="table-wrap"><table><thead><tr><th>縣市</th><th>賽事</th><th>狀態</th><th>備註</th></tr></thead><tbody>' + upcoming.map(([r, n, s, u, note]) => `<tr><td>${r}</td><td><a href="${u}" target="_blank" rel="noopener">${n} ↗</a></td><td>${s}</td><td>${note}</td></tr>`).join('') + '</tbody></table></div>'}<p class="muted">新北、新竹縣題目放在 Google 雲端資料夾，需在瀏覽器開啟；現場命題的縣市要等賽後公告。</p></section>
+<section id="pending" class="panel"><h2>還沒整理進來、可以自己去看的題目</h2>${'<div class="table-wrap"><table><thead><tr><th>縣市</th><th>賽事</th><th>狀態</th><th>備註</th></tr></thead><tbody>' + upcoming.map(([r, n, s, u, note]) => `<tr><td>${r}</td><td><a href="${u}" target="_blank" rel="noopener">${n} ↗</a></td><td>${s}</td><td>${note}</td></tr>`).join('') + '</tbody></table></div>'}<p class="muted">新北、新竹縣題目放在 Google 雲端資料夾，需在瀏覽器開啟；現場命題的縣市要等賽後公告。</p></section>
 <section class="panel sources"><h2>說明</h2><p>本頁是教學用的摘要與改寫，不是題目原文；比賽與練習請以各縣市公告的原始檔為準。整理日期：2026-12-07。</p></section>
 </main><footer>從讀題、實作到驗證，累積能說明的作品。<a href="https://github.com/taksito/chjs-it-adv">GitHub 教材庫 ↗</a></footer>
-<script>document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.q-card').forEach(c=>{c.hidden=b.dataset.f!=='all'&&!c.classList.contains(b.dataset.f);});}));</script>
+<script>function pick(f){document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));document.querySelectorAll('.q-card').forEach(c=>{c.hidden=f!=='all'&&!c.classList.contains(f);});}
+document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{pick(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);}));
+const h=location.hash.slice(1);if(h==='smart'||h==='life')pick(h);</script>
 </body></html>
 `;
 fs.writeFileSync('scratch-past-questions.html', html);
