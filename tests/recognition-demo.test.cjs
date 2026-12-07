@@ -1,0 +1,14 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {initial,transition}=require('../recognition-demo.js');
+const start=()=>transition(initial(),{type:'START'});
+const sample=(s,...values)=>values.reduce((a,value)=>transition(a,{type:'SAMPLE',value}),s);
+const ready=(label=1)=>sample(start(),label,label,label,label,label);
+test('blank and unknown input cannot form a candidate or record',()=>{const s=sample(start(),0,0,-1,undefined,'0');assert.equal(s.count,0);assert.equal(s.records.length,0);});
+test('only consecutive matching allowed labels reach review',()=>{let s=sample(start(),1,1,2,1,1);assert.equal(s.count,2);assert.equal(s.phase,'辨識');s=sample(s,1,1,1);assert.equal(s.pending,1);assert.equal(s.phase,'審核');assert.equal(s.records.length,0);});
+test('five matches freeze pending label until stable blank, then write exactly once',()=>{let s=sample(ready(),2,2,0,0,2);assert.equal(s.pending,1);assert.equal(s.blank,0);assert.equal(s.records.length,0);s=sample(s,0,0,0,0,0);assert.deepEqual(s.records,[{id:1,label:1,round:1}]);assert.equal(s.phase,'辨識');});
+test('retry takes precedence over simultaneous final blank and invalidates old pending',()=>{let s=sample(ready(2),0,0);s=transition(s,{type:'RETRY'});s=sample(s,0);assert.equal(s.records.length,0);assert.equal(s.pending,-1);s=sample(s,3,3,3,3,3,0,0,0);assert.equal(s.records[0].label,3);});
+test('unknown result interrupts removal and is never coerced to blank',()=>{let s=sample(ready(),0,0,-1,0,0);assert.equal(s.records.length,0);s=sample(s,0);assert.equal(s.records.length,1);});
+test('same card needs five fresh teaching samples for each new record',()=>{let s=sample(ready(),0,0,0,1,1,1,1);assert.equal(s.records.length,1);s=sample(s,1,0,0,0);assert.equal(s.records.length,2);});
+test('round and finish respect pending or partial operation and preserve round records',()=>{let s=ready();s=transition(s,{type:'ROUND'});assert.equal(s.round,1);s=transition(s,{type:'FINISH'});assert.equal(s.phase,'審核');s=sample(s,0,0,0);s=transition(s,{type:'ROUND'});s=sample(s,2,2,2,2,2,0,0,0);assert.deepEqual(s.records.map(r=>r.round),[1,2]);s=transition(s,{type:'FINISH'});assert.equal(s.phase,'結語');assert.equal(sample(s,3,3,3,3,3).records.length,2);});
+test('restart clears records and counters without mutating previous state',()=>{const old=sample(ready(),0,0,0);const s=transition(old,{type:'START'});assert.equal(old.records.length,1);assert.equal(s.records.length,0);assert.equal(s.round,1);assert.equal(s.phase,'辨識');});

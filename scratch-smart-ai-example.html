@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智慧 AI 基礎範例｜資訊競賽學習空間</title><link rel="stylesheet" href="teaching.css"><link rel="stylesheet" href="recognition-example.css"></head><body class="scratch">
+<a class="skip" href="#main">跳至主要內容</a><header><a class="brand" href="index.html">資訊競賽學習空間</a><nav aria-label="主要導覽"><a href="scratch.html">Scratch 競賽</a><a href="scratch-smart-ai.html">智慧 AI</a><a href="scratch-life-ai.html">生活 AI</a></nav></header>
+<main id="main"><nav class="group-nav" aria-label="返回"><a href="scratch-smart-ai.html">← 返回智慧 AI 架構</a></nav><section class="hero compact"><p class="eyebrow">何老師的架構 / 學生實作範例</p><h1>先做得動，再接上 AI。</h1><p class="lead">範例：校園物品辨識紀錄站。從模擬標籤開始，把辨識、審核、記錄與統計接成完整作品。</p><p>本頁提供可操作的網頁模擬，以及可在 Scratch 中依序搭建的文字積木示意；不是可直接匯入的 .sb3，也尚未連接攝影機。</p></section>
+<nav class="lesson-index" aria-label="基礎範例目錄"><a href="#plan">1. 製作規劃</a><a href="#operation">2. 操作一輪</a><a href="#recognition-demo">3. 試玩流程</a><a href="#blueprint">4. 作品骨架</a><a href="#program">5. 積木範例</a><a href="#connect-ai">6. 接上 AI</a><a href="#acceptance">7. 驗收</a></nav>
+<section id="plan" class="panel"><h2>1. 先完成四個里程碑</h2><ol class="milestones"><li><b>骨架可走完</b><span>開始、辨識、統計與結語能切換；先以鍵盤給標籤。</span></li><li><b>一筆資料可信</b><span>同編號五次才預覽，可重辨，回到 0 才存一筆。</span></li><li><b>換成 AI 輸入</b><span>載入 JSON，用模型標籤替換模擬標籤，重新驗證穩定度。</span></li><li><b>作品完整交件</b><span>完成圖表、資料摘要、操作指引、反例測試與說明文件。</span></li></ol><p><strong>建議分工：</strong>A 製作圖卡、背面編號、JSON 與開始／結果畫面；B 製作判斷主控與紀錄。第一版能正確記錄後，兩人共同整合圖表與結語。每個里程碑都交換操作一次。</p></section>
+<section id="operation" class="panel"><h2>2. 使用者怎樣完成一輪？</h2><ol><li>準備圖卡：正面是物品，背面寫編號。本例 1＝課本、2＝水杯、3＝手機；0＝空白背景。</li><li>載入作品與對應 JSON，確認鏡頭已啟動且模型能回報結果，再按開始。</li><li>將圖卡正面朝鏡頭；同編號連續檢查五次，畫面顯示「辨識結果：課本」。</li><li>若結果有誤，按「重新辨識」；舊結果作廢，重新累計五次。</li><li>若接受結果，移除圖卡。回到 0 並通過空白穩定判斷後，正式記錄一次。</li><li>繼續下一張。完成本輪後可進入下一輪，或查看統計與結語。</li></ol><p class="notice">本例新增的教學設定：每次定時檢查間隔先用 0.5 秒，空白連續 3 次才視為移除。這兩個數值可依實測調整，並非官方要求。</p></section>
+<section id="recognition-demo" class="panel"><p class="eyebrow">互動示範 / 手動模擬辨識結果</p><h2>3. 先試一遍，再照著做</h2><p>這裡不讀取攝影機。選擇標籤不等於讀取；按「讀一次」才送入一次模擬結果。「連讀五次」相當於連續送入五筆相同標籤。</p><div class="demo-controls"><button id="demo-start" type="button">開始／重新開始</button><label for="demo-label">模擬標籤</label><select id="demo-label"><option value="0">0 · 空白</option><option value="1">1 · 課本</option><option value="2">2 · 水杯</option><option value="3">3 · 手機</option><option value="-1">未知／讀取失敗</option></select><button id="demo-step" type="button">讀一次</button><button id="demo-five" type="button">連讀五次</button><button id="demo-retry" type="button">重新辨識</button></div>
+<dl class="demo-meters"><div><dt>目前狀態</dt><dd id="demo-phase"></dd></div><div><dt>同類別累計</dt><dd id="demo-count"></dd></div><div><dt>待存結果</dt><dd id="demo-pending"></dd></div><div><dt>空白累計</dt><dd id="demo-blank"></dd></div><div><dt>活動輪次</dt><dd id="demo-round"></dd></div></dl><p id="demo-hint" class="demo-hint" role="status"></p><div class="demo-controls"><button id="demo-round-next" type="button">下一輪</button><button id="demo-finish" type="button">完成／查看結語</button></div>
+<details><summary>先試正常流程，再試辨識錯誤</summary><ol><li>按開始，選 1，按連讀五次。應進入「審核」，正式紀錄仍是零筆。</li><li>選 0，按讀一次三回。應新增課本一筆，回到辨識。</li><li>選 2，連讀五次，按重新辨識，再按「讀一次」先作廢舊結果；這次不累計。</li><li>選 3，連讀五次；選 0，讀三次。新增的是手機，不是剛才的水杯。</li><li>完成一輪後按下一輪，記錄更多資料，觀察輪次折線圖。</li></ol></details>
+<div class="table-scroll"><table><caption>正式紀錄：預覽不會寫入，0 不列為物品</caption><thead><tr><th>紀錄編號</th><th>圖卡編號</th><th>名稱</th><th>輪次</th></tr></thead><tbody id="demo-records"></tbody></table></div><div class="intro-grid demo-charts"><section><h3>長條圖：各物品筆數</h3><div id="demo-bars" aria-label="各物品正式紀錄筆數"></div></section><section><h3>折線圖：每輪筆數</h3><svg id="demo-line" viewBox="0 0 420 210" role="img" aria-label="每輪紀錄筆數，詳細資料可見上方紀錄表"></svg></section></div><p id="demo-summary" class="demo-hint"></p></section>
+<section id="blueprint" class="panel"><h2>4. Scratch 作品要建立哪些東西？</h2><details open><summary>舞台、角色與廣播</summary><div class="table-scroll"><table><thead><tr><th>項目</th><th>工作</th></tr></thead><tbody><tr><td>主控角色</td><td>唯一負責判斷狀態、累計與正式寫入的角色；外觀可隱藏。</td></tr><tr><td>辨識顯示角色</td><td>顯示目前編號、進度、待存結果與操作提示，不直接改紀錄。</td></tr><tr><td>開始／重辨／完成按鈕</td><td>開始只允許啟動一次；重辨只送出要求；完成先檢查有無未完成操作。</td></tr><tr><td>紀錄與圖表角色</td><td>從正式清單計算圖表，不使用鏡頭的即時值。</td></tr><tr><td>四個畫面</td><td>開始、辨識操作、統計、結語。狀態與畫面分開保存。</td></tr><tr><td>廣播</td><td>清除畫面、顯示開始、顯示辨識、更新辨識畫面、更新紀錄、顯示統計、顯示結語。</td></tr></tbody></table></div><p>每次切頁：先暫停舊畫面互動 → 廣播「清除畫面」並等待 → 設定畫面 → 顯示新畫面。清除畫面只處理視覺物件，不刪除正式紀錄。</p></details>
+<details><summary>變數與清單：每個數字代表什麼？</summary><div class="table-scroll"><table><thead><tr><th>變數</th><th>初值</th><th>用途</th></tr></thead><tbody><tr><td>狀態</td><td>準備</td><td>準備／辨識／審核／結束，控制誰可以更新資料。</td></tr><tr><td>畫面</td><td>開始</td><td>控制角色在哪一頁顯示。</td></tr><tr><td>模擬標籤、目前編號</td><td>0、-1</td><td>模擬標籤由按鍵設定；目前編號是本次讀值，-1 代表未知。</td></tr><tr><td>候選編號、連續次數</td><td>-1、0</td><td>追蹤正在累計的有效圖卡。</td></tr><tr><td>待存編號</td><td>-1</td><td>第五次後凍結的結果；正式寫入用它，不用目前編號。</td></tr><tr><td>空白次數、重辨要求</td><td>0、0</td><td>移除穩定度與按鈕送出的重辨要求。</td></tr><tr><td>活動輪次</td><td>1</td><td>折線圖的分組依據，換畫面不會自動增加輪次。</td></tr><tr><td>取樣間隔、空白門檻</td><td>0.5、3</td><td>本範例參數，經實測再調整。</td></tr></tbody></table></div><p>建立三個清單：<strong>允許編號</strong>（本例填 1、2、3）、<strong>圖卡紀錄</strong>、<strong>輪次紀錄</strong>。後兩者是平行清單，同索引是一筆資料，長度必須一致。「允許編號」是對照清單，不是紀錄清單。</p></details></section>
+<section id="program" class="panel"><h2>5. 照順序搭建的 Scratch 文字積木範例</h2><p>縮排表示積木包在哪個「如果」或「重複」裡。以「定義」開頭的是自訂積木，其餘是事件腳本。名稱採教學示意；AI 擴充積木以實際版本為準。</p><p><a href="scratch-recognition-example.txt" download>下載全部文字積木範例 ↓</a></p>
+<details open><summary>A. 綠旗初始化：先把資料清楚重設</summary><pre data-scratch>當綠旗被點擊
+將 [狀態] 設為 [準備]
+將 [畫面] 設為 [開始]
+將 [模擬標籤] 設為 (0)
+將 [目前編號] 設為 (-1)
+將 [候選編號] 設為 (-1)
+將 [連續次數] 設為 (0)
+將 [待存編號] 設為 (-1)
+將 [空白次數] 設為 (0)
+將 [重辨要求] 設為 (0)
+將 [活動輪次] 設為 (1)
+將 [取樣間隔] 設為 (0.5)
+將 [空白門檻] 設為 (3)
+刪除 [圖卡紀錄] 的所有項目
+刪除 [輪次紀錄] 的所有項目
+刪除 [允許編號] 的所有項目
+新增 (1) 到 [允許編號]
+新增 (2) 到 [允許編號]
+新增 (3) 到 [允許編號]
+廣播 [清除畫面] 並等待
+廣播 [顯示開始]</pre><p>使用 -1 表示「尚無候選／未知」，避免和真正的空白 0 混在一起。載入 JSON 的動作不要誤接成清空模型資料。</p></details>
+<details><summary>B. 開始與讀值：只啟動一條主迴圈</summary><pre data-scratch>當 [開始按鈕] 被點擊
+如果 &lt;(狀態) = [準備]&gt; 那麼
+  將 [狀態] 設為 [辨識]
+  廣播 [清除畫面] 並等待
+  將 [畫面] 設為 [辨識]
+  廣播 [顯示辨識]
+  重複直到 &lt;(狀態) = [結束]&gt;
+    等待 (取樣間隔) 秒
+    如果 &lt;(畫面) = [辨識]&gt; 那麼
+      讀取辨識編號
+      處理一次辨識
+      廣播 [更新辨識畫面]
+
+定義 讀取辨識編號
+將 [目前編號] 設為 (模擬標籤)
+
+當 [0] 鍵被按下 → 將 [模擬標籤] 設為 (0)
+當 [1] 鍵被按下 → 將 [模擬標籤] 設為 (1)
+當 [2] 鍵被按下 → 將 [模擬標籤] 設為 (2)
+當 [3] 鍵被按下 → 將 [模擬標籤] 設為 (3)</pre><p>第一版按住圖卡的效果，就是保持模擬標籤不變，主迴圈會定時檢查。開始後立即切換狀態，避免連點開始產生多條寫入迴圈。實際 AI 版要先確認 JSON、攝影機與模型就緒，才開放開始按鈕。</p></details>
+<details><summary>C. 先處理重辨要求，再分流到辨識或審核</summary><pre data-scratch>定義 處理一次辨識
+如果 &lt;(重辨要求) = (1)&gt; 那麼
+  清空暫存
+  將 [狀態] 設為 [辨識]
+否則
+  如果 &lt;(狀態) = [辨識]&gt; 那麼
+    累計同類別
+  否則
+    如果 &lt;(狀態) = [審核]&gt; 那麼
+      檢查是否移除
+
+定義 清空暫存
+將 [候選編號] 設為 (-1)
+將 [連續次數] 設為 (0)
+將 [待存編號] 設為 (-1)
+將 [空白次數] 設為 (0)
+將 [重辨要求] 設為 (0)
+
+當 [重新辨識按鈕] 被點擊
+如果 &lt;(狀態) = [審核]&gt; 那麼
+  將 [重辨要求] 設為 (1)</pre><p>按鈕只提出要求，不直接修改正式清單。主控下一次檢查先處理重辨；即使同時讀到 0，也不把已作廢結果存入。這一輪不再累計，下一輪才開始新五次。</p></details>
+<details><summary>D. 同編號連續五次：中途改判就重新累計</summary><pre data-scratch>定義 累計同類別
+如果 &lt;[允許編號] 包含 (目前編號)&gt; 那麼
+  如果 &lt;(目前編號) = (候選編號)&gt; 那麼
+    將 [連續次數] 改變 (1)
+  否則
+    將 [候選編號] 設為 (目前編號)
+    將 [連續次數] 設為 (1)
+
+  如果 &lt;不是 &lt;(連續次數) &lt; (5)&gt;&gt; 那麼
+    將 [待存編號] 設為 (候選編號)
+    將 [空白次數] 設為 (0)
+    將 [狀態] 設為 [審核]
+否則
+  將 [候選編號] 設為 (-1)
+  將 [連續次數] 設為 (0)</pre><p>0 和未知都不在允許編號內，所以會中斷累計。例：1、1、2、1、1 的次數為 1、2、1、1、2，不能進入審核。</p></details>
+<details><summary>E. 審核與移除：只在這裡正式寫入一次</summary><pre data-scratch>定義 檢查是否移除
+如果 &lt;(目前編號) = (0)&gt; 那麼
+  將 [空白次數] 改變 (1)
+  如果 &lt;不是 &lt;(空白次數) &lt; (空白門檻)&gt;&gt; 那麼
+    如果 &lt;[允許編號] 包含 (待存編號)&gt; 那麼
+      新增 (待存編號) 到 [圖卡紀錄]
+      新增 (活動輪次) 到 [輪次紀錄]
+    清空暫存
+    將 [狀態] 設為 [辨識]
+    廣播 [更新紀錄]
+否則
+  將 [空白次數] 設為 (0)</pre><p>這裡存的是「待存編號」，不是已變成 0 的「目前編號」。寫入後立刻清空暫存並回到辨識，持續讀到 0 也不會再新增。直接換另一張卡不算移除；畫面提示先移除或重新辨識。</p><p>「處理一次辨識」及其子積木不要放等待、詢問或「廣播並等待」。可勾選自訂積木的「執行時不更新畫面」，完成這次狀態更新後，再由顯示角色更新介面。</p></details>
+<details><summary>F. 顯示、下一輪、統計與結語</summary><pre data-scratch>當收到 [更新辨識畫面]
+如果 &lt;(狀態) = [辨識]&gt; 那麼
+  顯示目前候選編號與連續次數
+如果 &lt;(狀態) = [審核]&gt; 那麼
+  顯示待存編號與對應名稱
+  顯示提示 [結果有誤請按重新辨識；接受請移除圖卡]
+
+當 [下一輪按鈕] 被點擊
+如果 &lt;&lt;(狀態) = [辨識]&gt; 且 &lt;(連續次數) = (0)&gt;&gt; 那麼
+  將 [活動輪次] 改變 (1)
+
+當 [完成按鈕] 被點擊
+如果 &lt;&lt;(狀態) = [辨識]&gt; 且 &lt;(連續次數) = (0)&gt;&gt; 那麼
+  將 [狀態] 設為 [結束]
+  廣播 [清除畫面] 並等待
+  將 [畫面] 設為 [統計]
+  廣播 [顯示統計]
+否則
+  提示 [請先完成移除，或回到空白取消尚未完成的辨識]
+
+當 [前往結語按鈕] 被點擊
+如果 &lt;(畫面) = [統計]&gt; 那麼
+  廣播 [清除畫面] 並等待
+  將 [畫面] 設為 [結語]
+  廣播 [顯示結語]</pre><p>本段的「顯示／提示」是角色說話、造型或文字顯示的占位說明，需由學生製作。長條圖逐類計算圖卡紀錄，折線圖逐輪計算輪次紀錄；沒有資料時不除以零，也不產生虛構的最高類別。</p></details></section>
+<section id="connect-ai" class="panel"><h2>6. 接上 AI 時，只先替換輸入</h2><ol><li>用 ML2Scratch 建立學習資料；本教學架構統一將空白辨識結果對應為 0，其他類別依圖卡背面編號對照。</li><li>匯出 JSON，重新載入後測試每張正面圖卡與空白背景。若軟體中的標籤編號與教學編號不同，在讀值積木內做明確對照。</li><li>將「讀取辨識編號」中的模擬標籤，改為模型目前的標籤回報。只有明確辨識為空白的結果可轉成 0；模型未就緒、空字串與讀取失敗都轉成 -1。</li><li>其餘累計、審核與記錄流程先不改，重跑驗收案例；暫時顯示原始標籤、目前編號、次數及狀態，方便除錯。</li></ol><pre data-scratch>定義 讀取辨識編號（AI 版概念）
+將 [目前編號] 設為 (-1)
+取得 ML2Scratch 的目前標籤回報
+如果是明確的空白類別 → 將 [目前編號] 設為 (0)
+如果是已知圖卡類別 → 依對照表設定 (圖卡編號)
+其他情況 → 保持 (-1)</pre><p>上段是輸入轉接的概念示意，需依實際版本的標籤格式搭建。不要使用「標籤變更事件觸發五次」當作同類別穩定五次；同一類別可能不重複觸發該事件。</p><p class="notice">定時讀值版是在五個時間點讀標籤，不能保證五次新的模型推論。真實辨識速度低於取樣速度時可能重讀舊值。先依競賽版調整分類與取樣間隔；若要嚴格計算五次不同推論，需使用該版本確實提供的推論完成或更新資訊。本頁不假設有不存在的積木。</p><a href="https://proj.moe.edu.tw/cat/News_Content.aspx?n=2108&s=24464">官方 ML2Scratch 操作教材與工作坊 ↗</a></section>
+<section id="acceptance" class="panel"><h2>7. 學生要交出哪些證據？</h2><div class="table-scroll"><table><thead><tr><th>測試</th><th>應有結果</th></tr></thead><tbody><tr><td>一開始一直是 0</td><td>不進入審核、不記錄。</td></tr><tr><td>1、1、2、1、1</td><td>候選 1，累計 2 次。</td></tr><tr><td>同編號四次後移除</td><td>次數歸零，不記錄。</td></tr><tr><td>同編號五次後仍拿卡</td><td>顯示固定待存結果，紀錄仍不增加。</td></tr><tr><td>預覽後 0、0、1</td><td>空白次數重新歸零，不記錄。</td></tr><tr><td>預覽後穩定三次 0</td><td>存原待存編號一次，0 不存入。</td></tr><tr><td>按重辨時同時回到 0</td><td>舊結果作廢，不記錄。</td></tr><tr><td>未知結果與直接換卡</td><td>不當成空白，不完成移除。</td></tr><tr><td>記錄完成後持續 0</td><td>不新增，放回同卡須重新五次。</td></tr><tr><td>零筆、單筆、多輪統計</td><td>圖表數量與清單一致，每輪有明確意義。</td></tr></tbody></table></div><p>每個小組提交：作品 .sb3、對應 .json、編號對照表、測試紀錄與程式說明。說明至少包含雙人分工、五次判斷、重辨優先、移除後記錄，以及一個失敗案例如何修正。</p></section>
+</main><footer>先把紀錄做對，再把應用做完整。<a href="scratch-smart-ai.html">回到智慧 AI →</a></footer><script src="recognition-demo.js"></script></body></html>
