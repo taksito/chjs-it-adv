@@ -38,7 +38,7 @@ const officialNote = `<p class="muted">官方資料依 116 年度全國貓咪盃
 
 /* =========================== 智慧 AI =========================== */
 const smartBody = `
-<nav class="group-nav" aria-label="Scratch 組別導覽"><a href="scratch-smart-ai.html">← 返回智慧 AI 架構</a><a href="scratch-smart-ai-sop.html" aria-current="page">智慧 AI SOP</a><a href="scratch-life-ai-sop.html">生活 AI SOP</a></nav>
+<nav class="group-nav" aria-label="Scratch 組別導覽"><a href="scratch-smart-ai.html">← 返回智慧 AI 架構</a><a href="scratch-smart-ai-sop.html" aria-current="page">智慧 AI SOP</a><a href="scratch-life-ai-sop.html">生活 AI SOP</a><a href="scratch-past-questions.html">歷屆題目</a></nav>
 <section class="hero compact"><p class="eyebrow">國中 AI 智慧生活組 · 比賽 SOP</p><h1>2 小時，先把骨架跑通。</h1><p class="lead">打開範本 → 改圖卡資料 → 用按鍵模擬測完流程 → 接上 ML2Scratch → 補題目功能 → 交件。</p></section>
 ${toc([['official', '官方規定重點'], ['template', '下載範本'], ['timeline', '120 分鐘 SOP'], ['contract', '兩人約定表'], ['logic', '判斷審核邏輯'], ['blocks', '完整積木'], ['ai', '接上 ML2Scratch'], ['switch', '畫面切換'], ['test', '反例測試'], ['doc', '說明文件'], ['lessons', '訓練節次']])}
 <section id="official" class="panel"><h2>官方規定重點（116 年度）</h2>${table(['項目', '內容'], [
@@ -118,7 +118,7 @@ ${switchRule}
 
 /* =========================== 生活 AI =========================== */
 const lifeBody = `
-<nav class="group-nav" aria-label="Scratch 組別導覽"><a href="scratch-life-ai.html">← 返回生活 AI 架構</a><a href="scratch-smart-ai-sop.html">智慧 AI SOP</a><a href="scratch-life-ai-sop.html" aria-current="page">生活 AI SOP</a></nav>
+<nav class="group-nav" aria-label="Scratch 組別導覽"><a href="scratch-life-ai.html">← 返回生活 AI 架構</a><a href="scratch-smart-ai-sop.html">智慧 AI SOP</a><a href="scratch-life-ai-sop.html" aria-current="page">生活 AI SOP</a><a href="scratch-past-questions.html">歷屆題目</a></nav>
 <section class="hero compact"><p class="eyebrow">國中生活 AI 互動組 · 比賽 SOP</p><h1>介面只廣播，資料集中處理。</h1><p class="lead">開始 → 輸入（左右選擇／鍵盤打字）→ 檢查 → 處理 → 結果 → 結語。範本先跑通，再換成題目的資料與規則。</p></section>
 ${toc([['official', '官方規定重點'], ['template', '下載範本'], ['timeline', '120 分鐘 SOP'], ['plan', '讀題拆解表'], ['blocks', '完整積木'], ['input', '輸入三種寫法'], ['switch', '畫面切換'], ['test', '測試清單'], ['doc', '說明文件'], ['past', '歷屆題型']])}
 <section id="official" class="panel"><h2>官方規定重點（116 年度）</h2>${table(['項目', '內容'], [
