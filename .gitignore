@@ -25,3 +25,4 @@ deployment.local.json
 node_modules/
 outputs/
 *.xlsx
+private/
