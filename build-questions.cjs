@@ -21,7 +21,7 @@ const questions = [
     ],
     doc: '說明文件要寫：辨識類別與樣本蒐集方式、如何確認辨識穩定、如何避免同一張卡重複加入。',
     map: '智慧 AI 範本直接對應：「圖卡名稱」改成 4 類，加一個「單價」清單；「紀錄編號」就是購物車；開始畫面加輸入預算、必買類別（照生活 AI 範本的打字輸入）；「看統計」改成「結帳」，結語判斷超支與必買。刪除：在購物車畫面加按鈕，刪除最後一筆或指定第幾筆，同步扣回「統計數量」與總金額。',
-    url: tp115('%E5%9C%8B%E4%B8%ADAI%20%E6%99%BA%E6%85%A7%E7%94%9F%E6%B4%BB%E7%B5%84'), src: '臺北市科技教育網（芳和國中轉載 PDF）',
+    url: tp115('%E5%9C%8B%E4%B8%ADAI%20%E6%99%BA%E6%85%A7%E7%94%9F%E6%B4%BB%E7%B5%84'), src: '臺北市科技教育網（芳和國中轉載 PDF）', extra: '<p><a class="button" href="practice/shopping-helper-question.pdf" download>練習題 PDF ↓</a> <a class="button" href="practice/shopping-helper-cards.pdf" download>5 張練習圖卡 PDF ↓</a></p>',
   },
   {
     group: 'smart', region: '教育部工作坊範例', year: '116 年度工作坊（場次一）', title: '均衡飲食小營養師',
@@ -113,7 +113,7 @@ const upcoming = [
   ['嘉義縣', '115 年度縣賽（挑戰賽含國中智慧生活組）', '題目公布在嘉義縣程式教育專題網站', 'https://coding.cyc.edu.tw/', ''],
 ];
 
-const card = q => `<article class="q-card ${q.group}"><header><span class="badge">${q.group === 'smart' ? 'AI 智慧生活' : '生活 AI 互動'}</span><span class="where">${esc(q.region)}｜${esc(q.year)}</span></header><h3>${esc(q.title)}</h3><div class="chips">${q.tags.map(t => `<code>${esc(t)}</code>`).join('')}</div><p>${esc(q.summary)}</p><details${q.group === 'smart' ? ' open' : ''}><summary>功能要求</summary><ol>${q.req.map(r => `<li>${esc(r)}</li>`).join('')}</ol>${q.doc ? `<p class="muted">${esc(q.doc)}</p>` : ''}</details><div class="map"><b>用範本怎麼改</b><p>${esc(q.map)}</p></div><a href="${q.url}" target="_blank" rel="noopener">看原始題目 ↗</a><span class="muted"> ${esc(q.src)}</span></article>`;
+const card = q => `<article class="q-card ${q.group}"><header><span class="badge">${q.group === 'smart' ? 'AI 智慧生活' : '生活 AI 互動'}</span><span class="where">${esc(q.region)}｜${esc(q.year)}</span></header><h3>${esc(q.title)}</h3><div class="chips">${q.tags.map(t => `<code>${esc(t)}</code>`).join('')}</div><p>${esc(q.summary)}</p><details${q.group === 'smart' ? ' open' : ''}><summary>功能要求</summary><ol>${q.req.map(r => `<li>${esc(r)}</li>`).join('')}</ol>${q.doc ? `<p class="muted">${esc(q.doc)}</p>` : ''}</details><div class="map"><b>用範本怎麼改</b><p>${esc(q.map)}</p></div>${q.extra || ''}<a href="${q.url}" target="_blank" rel="noopener">看原始題目 ↗</a><span class="muted"> ${esc(q.src)}</span></article>`;
 
 const html = `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>各縣市歷屆題目｜資訊競賽學習空間</title><link rel="stylesheet" href="teaching.css"><link rel="stylesheet" href="sop.css"><style>
