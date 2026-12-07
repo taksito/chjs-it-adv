@@ -150,12 +150,12 @@ const smart = {
         define('畫長條圖', [
           setVar('最大值', 1), setVar('i', 1),
           repeat(len('統計數量'), [ifThen(gt(item(V('i'), '統計數量'), V('最大值')), [setVar('最大值', item(V('i'), '統計數量'))]), changeVar('i', 1)]),
-          setVar('單位高度', div(180, V('最大值'))),
-          penSize(2), penColor('#333333'), gotoXY(-220, -110), penDown(), gotoXY(-20, -110), penUp(), gotoXY(-220, -110), penDown(), gotoXY(-220, 80), penUp(),
+          setVar('單位高度', div(130, V('最大值'))),
+          penSize(2), penColor('#333333'), gotoXY(-220, -60), penDown(), gotoXY(-20, -60), penUp(), gotoXY(-220, -60), penDown(), gotoXY(-220, 75), penUp(),
           penSize(22), penColor('#4c97ff'), setVar('i', 1), setVar('圖例', '長條'),
           repeat(len('統計數量'), [
             setVar('x座標', add(-220, mul(V('i'), div(200, add(len('統計數量'), 1))))),
-            gotoXY(V('x座標'), -110), penDown(), gotoXY(V('x座標'), add(-110, mul(item(V('i'), '統計數量'), V('單位高度')))), penUp(),
+            gotoXY(V('x座標'), -60), penDown(), gotoXY(V('x座標'), add(-60, mul(item(V('i'), '統計數量'), V('單位高度')))), penUp(),
             setVar('圖例', join(V('圖例'), join(' ', join(item(V('i'), '圖卡名稱'), item(V('i'), '統計數量'))))),
             changeVar('i', 1),
           ]),
@@ -163,18 +163,18 @@ const smart = {
         define('畫折線圖', [
           setVar('最大值', 1), setVar('i', 1),
           repeat(len('每輪數量'), [ifThen(gt(item(V('i'), '每輪數量'), V('最大值')), [setVar('最大值', item(V('i'), '每輪數量'))]), changeVar('i', 1)]),
-          setVar('單位高度', div(180, V('最大值'))),
-          penSize(2), penColor('#333333'), gotoXY(20, -110), penDown(), gotoXY(220, -110), penUp(), gotoXY(20, -110), penDown(), gotoXY(20, 80), penUp(),
+          setVar('單位高度', div(130, V('最大值'))),
+          penSize(2), penColor('#333333'), gotoXY(20, -60), penDown(), gotoXY(220, -60), penUp(), gotoXY(20, -60), penDown(), gotoXY(20, 75), penUp(),
           penSize(4), penColor('#ff8c1a'), setVar('i', 1), setVar('圖例', join(V('圖例'), '｜每輪')),
           repeat(len('每輪數量'), [
-            gotoXY(add(20, mul(V('i'), div(200, add(len('每輪數量'), 1)))), add(-110, mul(item(V('i'), '每輪數量'), V('單位高度')))),
+            gotoXY(add(20, mul(V('i'), div(200, add(len('每輪數量'), 1)))), add(-60, mul(item(V('i'), '每輪數量'), V('單位高度')))),
             penDown(),
             setVar('圖例', join(V('圖例'), join(' ', item(V('i'), '每輪數量')))),
             changeVar('i', 1),
           ]),
           penUp(), penSize(12), setVar('i', 1),
           repeat(len('每輪數量'), [
-            gotoXY(add(20, mul(V('i'), div(200, add(len('每輪數量'), 1)))), add(-110, mul(item(V('i'), '每輪數量'), V('單位高度')))),
+            gotoXY(add(20, mul(V('i'), div(200, add(len('每輪數量'), 1)))), add(-60, mul(item(V('i'), '每輪數量'), V('單位高度')))),
             penDown(), penUp(), changeVar('i', 1),
           ]),
         ], true),
