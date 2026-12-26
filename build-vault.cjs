@@ -26,19 +26,37 @@ const seal = buf => {
   return Buffer.concat([iv, c.update(buf), c.final(), c.getAuthTag()]);
 };
 
-// Remove old encrypted files, then write new ones under random names.
-for (const f of fs.readdirSync('vault/f')) fs.unlinkSync(path.join('vault/f', f));
+const unseal = buf => {
+  const d = crypto.createDecipheriv('aes-256-gcm', key, buf.subarray(0, 12));
+  d.setAuthTag(buf.subarray(-16));
+  return Buffer.concat([d.update(buf.subarray(12, -16)), d.final()]);
+};
+const sha = buf => crypto.createHash('sha256').update(buf).digest('hex');
+
+// Index existing ciphertext by plaintext hash, so unchanged files are kept as they are
+// (no repo churn) and identical files are stored once. A wrong password fails here,
+// before anything is written.
+const blobs = new Map();
+for (const f of fs.readdirSync('vault/f')) blobs.set(sha(unseal(fs.readFileSync(path.join('vault/f', f)))), f.slice(0, -4));
+const used = new Set();
 const items = manifest.items.map(it => {
   const out = { ...it };
   if (it.file) {
     const data = fs.readFileSync(path.join(SRC, 'files', it.file));
-    const id = crypto.randomBytes(9).toString('hex');
-    fs.writeFileSync(`vault/f/${id}.bin`, seal(data));
+    const hash = sha(data);
+    let id = blobs.get(hash);
+    if (!id) {
+      id = crypto.randomBytes(9).toString('hex');
+      fs.writeFileSync(`vault/f/${id}.bin`, seal(data));
+      blobs.set(hash, id);
+    }
+    used.add(`${id}.bin`);
     out.blob = id; out.size = data.length;
     delete out.file;
   }
   return out;
 });
+for (const f of fs.readdirSync('vault/f')) if (!used.has(f)) fs.unlinkSync(path.join('vault/f', f));
 const pageHtml = fs.readFileSync(path.join(SRC, 'page.html'), 'utf8');
 const renderCode = `const {data, open, $} = ctx;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -53,4 +71,4 @@ const html = `<!doctype html>
 <script src="vault.js"></script></body></html>
 `;
 fs.writeFileSync('scratch-vault.html', html);
-console.log(`Vault: ${items.length} items, ${items.filter(i => i.blob).length} encrypted files`);
+console.log(`Vault: ${items.length} items, ${used.size} encrypted files`);
